@@ -40,7 +40,13 @@ import {
 import { soundFx } from '../utils/audio';
 import { getComicProfileAvatarById } from '../utils/profileAvatars';
 import { useMobileBackHandler } from '../utils/mobileBackNavigation';
-import { requestY8RewardedCoins } from '../utils/y8Ads';
+import {
+  Y8CloudSaveStatus,
+  getY8CloudSaveStatus,
+  isY8Platform,
+  promptY8Login,
+  requestY8RewardedCoins,
+} from '../utils/y8Ads';
 
 interface ArcadeDailyHubModalProps {
   isOpen: boolean;
@@ -71,6 +77,9 @@ export const ArcadeDailyHubModal: React.FC<ArcadeDailyHubModalProps> = ({
     icon: string;
   }> | null>(null);
   const [pickedCardIdx, setPickedCardIdx] = useState<number | null>(null);
+  const [y8CloudStatus, setY8CloudStatus] = useState<Y8CloudSaveStatus>(() =>
+    getY8CloudSaveStatus()
+  );
 
   useMobileBackHandler(isOpen, onClose);
 
@@ -78,9 +87,18 @@ export const ArcadeDailyHubModal: React.FC<ArcadeDailyHubModalProps> = ({
     if (!isOpen) return;
     setActiveTab(initialTab);
     setProg(loadArcadeProgression());
+    setY8CloudStatus(getY8CloudSaveStatus());
     const handleUpdate = () => setProg(loadArcadeProgression());
+    const handleY8Status = (e: Event) => {
+      const detail = (e as CustomEvent<{ status?: Y8CloudSaveStatus }>).detail;
+      if (detail?.status) setY8CloudStatus(detail.status);
+    };
     window.addEventListener('arcade-progression-updated', handleUpdate);
-    return () => window.removeEventListener('arcade-progression-updated', handleUpdate);
+    window.addEventListener('y8-cloud-save-status', handleY8Status);
+    return () => {
+      window.removeEventListener('arcade-progression-updated', handleUpdate);
+      window.removeEventListener('y8-cloud-save-status', handleY8Status);
+    };
   }, [isOpen, initialTab]);
 
   if (!isOpen) return null;
@@ -361,11 +379,46 @@ export const ArcadeDailyHubModal: React.FC<ArcadeDailyHubModalProps> = ({
           </button>
         </div>
 
-        {import.meta.env.VITE_GAME_PLATFORM === 'y8' && (
-          <div className="mx-3 sm:mx-6 mt-3 flex justify-center">
-            <button type="button" onClick={handleWatchRewardedAd} className="inline-flex items-center gap-2 rounded-xl border-2 border-emerald-300 bg-emerald-500 px-4 py-2.5 text-sm font-black text-slate-950 shadow-lg hover:bg-emerald-400 active:scale-95">
+        {isY8Platform() && (
+          <div className="mx-3 sm:mx-6 mt-3 flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              type="button"
+              onClick={handleWatchRewardedAd}
+              className="inline-flex items-center gap-2 rounded-xl border-2 border-emerald-300 bg-emerald-500 px-4 py-2 text-xs sm:text-sm font-black text-slate-950 shadow-lg hover:bg-emerald-400 active:scale-95 cursor-pointer"
+            >
               <Play className="h-4 w-4" /> Watch an Ad · Earn 250 Coins
             </button>
+            <div className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-950/90 px-3 py-2 text-xs font-bold text-slate-200">
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  y8CloudStatus === 'saved'
+                    ? 'bg-emerald-400'
+                    : y8CloudStatus === 'syncing'
+                    ? 'bg-amber-400 animate-pulse'
+                    : y8CloudStatus === 'error'
+                    ? 'bg-rose-400'
+                    : 'bg-slate-400'
+                }`}
+              />
+              <span>
+                {y8CloudStatus === 'saved'
+                  ? 'Y8 Cloud Saved'
+                  : y8CloudStatus === 'syncing'
+                  ? 'Syncing Cloud Save…'
+                  : y8CloudStatus === 'error'
+                  ? 'Cloud Save Retry Pending'
+                  : 'Local Save (Guest)'}
+              </span>
+              {y8CloudStatus === 'guest' && (
+                <button
+                  type="button"
+                  onClick={() => promptY8Login()}
+                  className="ml-1 rounded-lg bg-amber-400 px-2 py-0.5 text-[11px] font-black text-slate-950 hover:bg-amber-300 cursor-pointer"
+                >
+                  Sign In
+                </button>
+              )}
+            </div>
           </div>
         )}
 

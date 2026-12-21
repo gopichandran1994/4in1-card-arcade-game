@@ -58,7 +58,7 @@ export const PlayDropListingModal: React.FC<PlayDropListingModalProps> = ({
   const handleCopyStandaloneManifest = async () => {
     soundFx.playButton();
     try {
-      const res = await fetch('/manifest-standalone.json');
+      const res = await fetch('./manifest-standalone.json');
       const text = await res.text();
       navigator.clipboard.writeText(text);
       setCopiedStandalone(true);
@@ -73,7 +73,7 @@ export const PlayDropListingModal: React.FC<PlayDropListingModalProps> = ({
     soundFx.playButton();
     const fallbackDownload = () => {
       const link = document.createElement('a');
-      link.href = '/icon-512.png?v=4in1mania';
+      link.href = './icon-512.png?v=4in1mania';
       link.download = 'icon-512.png';
       document.body.appendChild(link);
       link.click();

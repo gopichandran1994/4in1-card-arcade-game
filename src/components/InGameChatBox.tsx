@@ -32,8 +32,8 @@ export interface PackEmojiItem {
   col3d: number;
 }
 
-const EMOJI_PACK_2D_URL = '/assets/aistudio/2d_emoji_pack_8ad468eb.png?v=3';
-const EMOJI_PACK_3D_URL = '/assets/aistudio/3d_emoji_pack_86aac385.png?v=3';
+const EMOJI_PACK_2D_URL = './assets/aistudio/2d_emoji_pack_8ad468eb.png?v=3';
+const EMOJI_PACK_3D_URL = './assets/aistudio/3d_emoji_pack_86aac385.png?v=3';
 
 /**
  * Duration (in ms) that a sent emoji or chat message stays visible on screen (2.5 seconds)

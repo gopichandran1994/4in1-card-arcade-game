@@ -1,4 +1,5 @@
 import { processMatchProgression } from './arcadeProgressionManager';
+import { saveY8CloudStats } from './y8Ads';
 import {
   gameStorageGet,
   gameStorageSet,
@@ -136,6 +137,7 @@ function saveCareerStats(stats: CareerStatsData): void {
   if (typeof window === 'undefined') return;
   try {
     gameStorageSet(STORAGE_KEY, JSON.stringify(stats));
+    saveY8CloudStats(stats as unknown as Record<string, unknown>);
     window.dispatchEvent(new CustomEvent('career-stats-updated'));
   } catch {
     // ignore storage quota errors

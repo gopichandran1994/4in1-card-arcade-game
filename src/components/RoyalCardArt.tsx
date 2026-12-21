@@ -195,11 +195,11 @@ export const RoyalCharacterPortrait: React.FC<{
   is3D?: boolean;
   className?: string;
 }> = ({ rank, jackType, is3D = false, className = 'w-full h-full' }) => {
-  let src = '/assets/five-in-a-row/K.png';
+  let src = './assets/five-in-a-row/K.png';
   if (rank === 'Q') {
-    src = '/assets/five-in-a-row/Q.png';
+    src = './assets/five-in-a-row/Q.png';
   } else if (rank === 'J') {
-    src = jackType === 'ONE_EYED' ? '/assets/five-in-a-row/J_ONE.png' : '/assets/five-in-a-row/J_TWO.png';
+    src = jackType === 'ONE_EYED' ? './assets/five-in-a-row/J_ONE.png' : './assets/five-in-a-row/J_TWO.png';
   }
 
   return (

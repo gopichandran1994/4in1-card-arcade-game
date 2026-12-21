@@ -16,7 +16,7 @@ interface StayAliveCard3DProps {
  * Stay_alive_2d_icon.webp and Stay_alive_3d_icon.webp sheets.
  */
 function getCardImageSrc(card: StayAliveCard, isClassic: boolean): string {
-  const folder = isClassic ? '/assets/cards/classic' : '/assets/cards/comic';
+  const folder = isClassic ? './assets/cards/classic' : './assets/cards/comic';
   const v = '?v=fullbleed6';
 
   switch (card.type) {

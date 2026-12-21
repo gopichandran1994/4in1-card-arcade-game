@@ -1,4 +1,3 @@
-
 name: Build Hero Card Arcade 4 in 1 for Y8
 
 on:
@@ -15,39 +14,38 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@v2
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          bun-version: latest
-
-      - name: Extract Y8 source
-        run: |
-          unzip -o 4in1-card-arcade-y8-relative-path-fix.zip -d .
+          node-version: 22
 
       - name: Install dependencies
-        working-directory: 4in1-card-arcade
-        run: bun install
+        run: npm install
 
-      - name: Build Y8 game
-        working-directory: 4in1-card-arcade
-        run: bun run build:y8
+      - name: Build Y8 HTML5 package
+        run: npm run build:y8
 
       - name: Verify build output
-        working-directory: 4in1-card-arcade
         run: |
           test -f dist/index.html
           echo "Y8 HTML5 build completed successfully"
 
-      - name: Package HTML5 game
-        working-directory: 4in1-card-arcade
+      - name: Package HTML5 game (index.html at ZIP root)
         run: |
           cd dist
-          zip -r ../../Hero-Card-Arcade-4-in-1-Y8.zip .
+          zip -r ../Hero-Card-Arcade-4-in-1-Y8.zip .
 
       - name: Verify ZIP package
         run: |
           test -f Hero-Card-Arcade-4-in-1-Y8.zip
+          unzip -l Hero-Card-Arcade-4-in-1-Y8.zip | head -n 30
           unzip -t Hero-Card-Arcade-4-in-1-Y8.zip
+
+      - name: Upload Y8 ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 4in1-card-arcade-y8-html5
+          path: Hero-Card-Arcade-4-in-1-Y8.zip
 
       - name: Publish Y8 package as GitHub Release
         uses: softprops/action-gh-release@v2

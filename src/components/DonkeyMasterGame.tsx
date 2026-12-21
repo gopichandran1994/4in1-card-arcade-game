@@ -2205,7 +2205,7 @@ export const DonkeyMasterGame: React.FC<DonkeyMasterGameProps> = ({
         >
           {/* Generated 3D Animation GIF */}
           <img
-            src="/assets/donkey-loser-3d.gif"
+            src="./assets/donkey-loser-3d.gif"
             alt={`${cleanLoserName} is The Donkey!`}
             className="w-full h-full object-cover"
           />

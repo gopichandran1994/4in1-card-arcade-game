@@ -1,1 +1,149 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: 'Bangers';
+  src: url('../fonts/Bangers-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('../fonts/PlusJakartaSans-Variable.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #020617;
+    color: #f8fafc;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-comic {
+  font-family: 'Bangers', 'Impact', system-ui, sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.comic-dots {
+  background-image: radial-gradient(rgba(251, 191, 36, 0.14) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+}
+
+.comic-dots-dark {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.45) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+.comic-shadow-sm {
+  box-shadow: 3px 3px 0px #020617;
+}
+
+.comic-shadow {
+  box-shadow: 5px 5px 0px #020617;
+}
+
+.comic-shadow-lg {
+  box-shadow: 8px 8px 0px #020617;
+}
+
+.text-stroke-sm {
+  -webkit-text-stroke: 1.5px #020617;
+  paint-order: stroke fill;
+}
+
+.text-stroke-md {
+  -webkit-text-stroke: 2.5px #020617;
+  paint-order: stroke fill;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes comicShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px) rotate(-1deg); }
+  40% { transform: translateX(6px) rotate(1deg); }
+  60% { transform: translateX(-4px) rotate(-0.5deg); }
+  80% { transform: translateX(4px) rotate(0.5deg); }
+}
+
+@keyframes legalCardPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.75), 0 8px 20px rgba(0, 0, 0, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(253, 224, 71, 1), 0 0 22px rgba(251, 191, 36, 0.75);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.22s ease-out both;
+}
+
+.animate-pop {
+  animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.comic-shake {
+  animation: comicShake 0.42s ease-in-out;
+}
+
+.comic-hand-card-legal {
+  animation: legalCardPulse 1.8s ease-in-out infinite;
+}
+
+.comic-light {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+.comic-style {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.animate-twinkle {
+  animation: twinkle 2.4s ease-in-out infinite;
+}

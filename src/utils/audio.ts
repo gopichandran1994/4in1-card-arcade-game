@@ -127,7 +127,7 @@ class SoundSystem {
 
     try {
       if (!this.donkeyAudio) {
-        this.donkeyAudio = new Audio('/assets/aistudio/Donkey_Sound__animals__N4hwAcAZBJ4__5fb9d487.mp3');
+        this.donkeyAudio = new Audio('./assets/aistudio/Donkey_Sound__animals__N4hwAcAZBJ4__5fb9d487.mp3');
         this.donkeyAudio.preload = 'auto';
       }
       this.donkeyAudio.pause();
