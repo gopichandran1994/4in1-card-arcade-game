@@ -1,0 +1,12 @@
+{
+  "appId": "com.gopi.cardboardarena",
+  "appName": "4-in-1 Card & Board Arena",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

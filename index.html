@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>4-in-1 Card Game Arcade — Color Clash, Stay Alive, 5-in-a-Row &amp; Donkey Clash</title>
+    <meta name="description" content="Play 4 classic card &amp; board games in one arcade: Color Clash, Stay Alive, 5-in-a-Row, and Donkey Clash! Solo vs Smart AI, Local Wi-Fi, and Online Multiplayer." />
+    <meta property="og:title" content="4-in-1 Card Game Arcade — Color Clash, Stay Alive, 5-in-a-Row &amp; Donkey Clash" />
+    <meta property="og:description" content="Play 4 classic card &amp; board games in one arcade: Color Clash, Stay Alive, 5-in-a-Row, and Donkey Clash! Solo vs Smart AI, Local Wi-Fi, and Online Multiplayer." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/icon-512.png?v=4in1mania" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1e293b" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="4in1 Arcade" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=4in1mania" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png?v=4in1mania" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=4in1mania" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4in1mania" />
+    <link rel="manifest" href="/manifest.json" crossorigin="use-credentials" />
+    <script>
+      // Early PWA Install Prompt Capture: Never miss beforeinstallprompt if Chrome fires before React mounts
+      window.__deferredPWAInstallPrompt = null;
+      window.__pwaIsInstalled = false;
+      window.addEventListener('beforeinstallprompt', function(e) {
+        e.preventDefault();
+        window.__deferredPWAInstallPrompt = e;
+        try {
+          window.dispatchEvent(new CustomEvent('pwa-prompt-ready', { detail: e }));
+        } catch (_) {}
+      });
+      window.addEventListener('appinstalled', function() {
+        window.__pwaIsInstalled = true;
+        window.__deferredPWAInstallPrompt = null;
+        try {
+          window.dispatchEvent(new CustomEvent('pwa-installed'));
+        } catch (_) {}
+      });
+
+      (function() {
+        try {
+          var isStandaloneApk =
+            window.location.protocol === 'capacitor:' ||
+            window.location.protocol === 'file:' ||
+            ((window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && !window.location.port);
+
+          var portalHostPattern = /(1001juegos\.|speelspelletjes\.|poki\.|gamedistribution\.|gamepix\.|itch\.io|itch\.zone|newgrounds\.|kongregate\.|y8\.com|lagged\.com)/i;
+          var isWebGamePortal =
+            portalHostPattern.test(window.location.hostname || '') ||
+            portalHostPattern.test(document.referrer || '');
+
+          // In Capacitor Android APK or embedded web game portals,
+          // skip Service Worker registration so portal CDN subpath hosting produces zero SW errors.
+          if (isStandaloneApk || isWebGamePortal) {
+            if (isStandaloneApk && 'serviceWorker' in navigator) {
+              navigator.serviceWorker.getRegistrations().then(function(regs) {
+                regs.forEach(function(r) { r.unregister().catch(function() {}); });
+              }).catch(function() {});
+            }
+            return;
+          }
+
+          var CURRENT_VERSION = 'v28';
+          var CACHE_NAME = 'hero-card-arcade-v28';
+          var savedVersion = null;
+          try {
+            savedVersion = localStorage.getItem('hero_arcade_build_ver');
+          } catch (_) {}
+
+          if ('caches' in window && navigator.onLine !== false) {
+            caches.keys().then(function(names) {
+              names.forEach(function(name) {
+                if (name !== CACHE_NAME) {
+                  caches.delete(name).catch(function() {});
+                }
+              });
+            }).catch(function() {});
+          }
+
+          if (savedVersion !== CURRENT_VERSION && navigator.onLine !== false) {
+            try {
+              localStorage.setItem('hero_arcade_build_ver', CURRENT_VERSION);
+            } catch (_) {}
+            if ('serviceWorker' in navigator) {
+              navigator.serviceWorker.getRegistrations().then(function(regs) {
+                var unregPromises = regs.map(function(r) {
+                  return r.unregister().catch(function() {});
+                });
+                return Promise.all(unregPromises).then(function() {
+                  return navigator.serviceWorker.register('/sw.js?v=28', { scope: '/', updateViaCache: 'none' });
+                });
+              }).catch(function() {});
+            }
+          } else if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js?v=28', { scope: '/', updateViaCache: 'none' }).catch(function() {});
+          }
+
+          // Immediately warm CacheStorage from the main thread on first load so Offline Mode works after just 1 visit
+          window.addEventListener('load', function() {
+            if (!('caches' in window) || navigator.onLine === false) return;
+            caches.open(CACHE_NAME).then(function(cache) {
+              fetch('/index.html', { credentials: 'same-origin', cache: 'no-cache' }).then(function(res) {
+                if (res && res.ok && !res.redirected) {
+                  cache.put('/', res.clone());
+                  cache.put('/index.html', res.clone());
+                }
+              }).catch(function() {});
+
+              try {
+                var resources = performance.getEntriesByType('resource') || [];
+                resources.forEach(function(entry) {
+                  if (!entry || !entry.name) return;
+                  try {
+                    var u = new URL(entry.name);
+                    if (
+                      u.origin === window.location.origin &&
+                      !u.pathname.startsWith('/socket.io/') &&
+                      !u.pathname.startsWith('/api/') &&
+                      u.pathname !== '/sw.js'
+                    ) {
+                      fetch(u.pathname + u.search, { credentials: 'same-origin' }).then(function(r) {
+                        if (r && r.ok && !r.redirected) {
+                          cache.put(u.pathname + u.search, r.clone());
+                        }
+                      }).catch(function() {});
+                    }
+                  } catch (_) {}
+                });
+              } catch (_) {}
+            }).catch(function() {});
+          });
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-950 text-slate-100 select-none overflow-x-hidden antialiased font-sans">
+    <div id="root">
+      <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#020617;color:#f8fafc;font-family:system-ui,sans-serif;padding:24px;text-align:center;">
+        <img
+          src="/assets/aistudio/file_00000000590c820ba59c0c07964ac1d3_ec34bcc4.webp"
+          alt="4 in 1 Card Mania"
+          style="width:84px;height:84px;border-radius:20px;object-fit:cover;margin-bottom:16px;box-shadow:0 10px 28px rgba(251,191,36,0.35);"
+        />
+        <div style="font-size:20px;font-weight:800;letter-spacing:0.04em;color:#fbbf24;">HERO CARD ARCADE</div>
+        <div style="font-size:13px;color:#94a3b8;margin-top:6px;">Loading card games...</div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
