@@ -258,6 +258,11 @@ export default function App() {
     initGamePixAds();
   }, []);
 
+  // Scroll the inner #root container back to top whenever switching views
+  useEffect(() => {
+    document.getElementById('root')?.scrollTo({ top: 0 });
+  }, [activeGame]);
+
   // App-wide focus-loss / visibility mute controller (Y8 portal requirement)
   useEffect(() => {
     const handleVisibilityChange = () => {
@@ -932,7 +937,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen w-full bg-slate-950 text-slate-100 select-none overflow-x-clip touch-pan-y">
+    <div className="min-h-full w-full bg-slate-950 text-slate-100 select-none overflow-x-clip touch-pan-y">
       {showSplash && <FamilyCardNightSplash onComplete={() => setShowSplash(false)} />}
 
       {activeGame === 'HUB' && (

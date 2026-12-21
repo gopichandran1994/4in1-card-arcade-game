@@ -272,9 +272,10 @@ export const StayAliveGame: React.FC<StayAliveGameProps> = ({
     return () => window.clearTimeout(timer);
   }, [activeVfx]);
 
-  // Ensure window is scrolled to top whenever an active match starts so mobile users see the full board immediately
+  // Ensure scroll container is scrolled to top whenever an active match starts so mobile users see the full board immediately
   useEffect(() => {
     if (activeGame?.status === 'PLAYING') {
+      document.getElementById('root')?.scrollTo({ top: 0, behavior: 'smooth' });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [activeGame?.status, activeGame?.roundNumber]);
