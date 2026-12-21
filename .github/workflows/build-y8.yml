@@ -22,7 +22,7 @@ jobs:
 
       - name: Extract Y8 source
         run: |
-          unzip -o 4in1-card-arcade-y8-cloud-save-update.zip -d .
+          unzip -o 4in1-card-arcade-y8-relative-path-fix.zip -d .
 
       - name: Install dependencies
         working-directory: 4in1-card-arcade
