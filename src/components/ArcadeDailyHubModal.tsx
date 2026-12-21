@@ -47,6 +47,7 @@ import {
   promptY8Login,
   requestY8RewardedCoins,
 } from '../utils/y8Ads';
+import { isGamePixPlatform, requestGamePixRewardedCoins } from '../utils/gamepixAds';
 
 interface ArcadeDailyHubModalProps {
   isOpen: boolean;
@@ -124,11 +125,16 @@ export const ArcadeDailyHubModal: React.FC<ArcadeDailyHubModalProps> = ({
   const canClaimGrandSlam = allQuestsComplete && !prog.grandSlamChestClaimed;
 
   const handleWatchRewardedAd = () => {
-    void requestY8RewardedCoins(result => {
+    const onRewardResult = (result: 'rewarded' | 'unavailable' | 'dismissed') => {
       if (result === 'rewarded') { setProg(loadArcadeProgression()); showQuickToast('Reward unlocked! +250 Arcade Coins!'); soundFx.playVictory(); }
       else if (result === 'dismissed') showQuickToast('Ad closed early. No coins were added.');
       else showQuickToast('No rewarded ad is available right now. Please try again later.');
-    });
+    };
+    if (isGamePixPlatform()) {
+      void requestGamePixRewardedCoins(onRewardResult);
+      return;
+    }
+    void requestY8RewardedCoins(onRewardResult);
   };
 
   const handleClaimLogin = () => {
@@ -379,7 +385,7 @@ export const ArcadeDailyHubModal: React.FC<ArcadeDailyHubModalProps> = ({
           </button>
         </div>
 
-        {isY8Platform() && (
+        {(isY8Platform() || isGamePixPlatform()) && (
           <div className="mx-3 sm:mx-6 mt-3 flex flex-wrap items-center justify-center gap-2.5">
             <button
               type="button"
@@ -388,37 +394,39 @@ export const ArcadeDailyHubModal: React.FC<ArcadeDailyHubModalProps> = ({
             >
               <Play className="h-4 w-4" /> Watch an Ad · Earn 250 Coins
             </button>
-            <div className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-950/90 px-3 py-2 text-xs font-bold text-slate-200">
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  y8CloudStatus === 'saved'
-                    ? 'bg-emerald-400'
+            {isY8Platform() && (
+              <div className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-950/90 px-3 py-2 text-xs font-bold text-slate-200">
+                <span
+                  className={`h-2 w-2 rounded-full ${
+                    y8CloudStatus === 'saved'
+                      ? 'bg-emerald-400'
+                      : y8CloudStatus === 'syncing'
+                      ? 'bg-amber-400 animate-pulse'
+                      : y8CloudStatus === 'error'
+                      ? 'bg-rose-400'
+                      : 'bg-slate-400'
+                  }`}
+                />
+                <span>
+                  {y8CloudStatus === 'saved'
+                    ? 'Y8 Cloud Saved'
                     : y8CloudStatus === 'syncing'
-                    ? 'bg-amber-400 animate-pulse'
+                    ? 'Syncing Cloud Save…'
                     : y8CloudStatus === 'error'
-                    ? 'bg-rose-400'
-                    : 'bg-slate-400'
-                }`}
-              />
-              <span>
-                {y8CloudStatus === 'saved'
-                  ? 'Y8 Cloud Saved'
-                  : y8CloudStatus === 'syncing'
-                  ? 'Syncing Cloud Save…'
-                  : y8CloudStatus === 'error'
-                  ? 'Cloud Save Retry Pending'
-                  : 'Local Save (Guest)'}
-              </span>
-              {y8CloudStatus === 'guest' && (
-                <button
-                  type="button"
-                  onClick={() => promptY8Login()}
-                  className="ml-1 rounded-lg bg-amber-400 px-2 py-0.5 text-[11px] font-black text-slate-950 hover:bg-amber-300 cursor-pointer"
-                >
-                  Sign In
-                </button>
-              )}
-            </div>
+                    ? 'Cloud Save Retry Pending'
+                    : 'Local Save (Guest)'}
+                </span>
+                {y8CloudStatus === 'guest' && (
+                  <button
+                    type="button"
+                    onClick={() => promptY8Login()}
+                    className="ml-1 rounded-lg bg-amber-400 px-2 py-0.5 text-[11px] font-black text-slate-950 hover:bg-amber-300 cursor-pointer"
+                  >
+                    Sign In
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         )}
 

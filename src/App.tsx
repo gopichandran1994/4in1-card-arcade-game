@@ -39,6 +39,11 @@ import { getSocketServerUrl } from './utils/shareUtils';
 import { createSmartSocket } from './utils/apkMultiplayerBridge';
 import { useMobileBackHandler } from './utils/mobileBackNavigation';
 import { initY8Ads, requestY8Interstitial } from './utils/y8Ads';
+import {
+  initGamePixAds,
+  notifyGamePixGameStart,
+  requestGamePixInterstitial,
+} from './utils/gamepixAds';
 import { FamilyCardNightSplash } from './components/FamilyCardNightSplash';
 import { GameHub } from './components/GameHub';
 import { ColorClashGame } from './components/ColorClashGame';
@@ -247,9 +252,10 @@ export default function App() {
   const lastOnlineVfxIdRef = useRef<string | null>(null);
   const hideShareUi = shouldHideApkShareUi();
 
-  // Initialize Y8 SDK (ads + cloud save) on startup
+  // Initialize portal SDKs (Y8 ads + cloud save, GamePix ads + lifecycle) on startup
   useEffect(() => {
     initY8Ads();
+    initGamePixAds();
   }, []);
 
   // App-wide focus-loss / visibility mute controller (Y8 portal requirement)
@@ -367,7 +373,9 @@ export default function App() {
 
   const handleSelectGame = useCallback((game: 'COLOR_CLASH' | 'STAY_ALIVE' | 'FIVE_IN_A_ROW' | 'DONKEY') => {
     soundFx.playButton();
+    notifyGamePixGameStart();
     void requestY8Interstitial(`launch-${game.toLowerCase()}`, 'start');
+    void requestGamePixInterstitial();
     setActiveGame(game);
     if (game === 'FIVE_IN_A_ROW') {
       setFiveScreen('TITLE');
@@ -379,6 +387,7 @@ export default function App() {
 
   const handleBackToHub = useCallback(() => {
     soundFx.playButton();
+    void requestGamePixInterstitial();
     if (fiveOnlineRoom && socket) {
       socket.emit('room:leave', { roomId: fiveOnlineRoom.roomId, playerId });
       setFiveOnlineRoom(null);
