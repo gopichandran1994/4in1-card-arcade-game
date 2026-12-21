@@ -26,7 +26,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: 4in1-card-arcade
-        run: bun install --frozen-lockfile
+        run: bun install
 
       - name: Build Y8 game
         working-directory: 4in1-card-arcade
