@@ -1,0 +1,47 @@
+
+name: Build Hero Card Arcade 4 in 1 for Y8
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Extract Y8 source
+        run: |
+          unzip -o 4in1-card-arcade-y8-ads-update.zip -d .
+
+      - name: Install dependencies
+        working-directory: 4in1-card-arcade
+        run: bun install --frozen-lockfile
+
+      - name: Build Y8 game
+        working-directory: 4in1-card-arcade
+        run: bun run build:y8
+
+      - name: Package HTML5 game
+        working-directory: 4in1-card-arcade
+        run: |
+          cd dist
+          zip -r ../../Hero-Card-Arcade-4-in-1-Y8.zip .
+
+      - name: Upload Y8 package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hero-Card-Arcade-4-in-1-Y8
+          path: Hero-Card-Arcade-4-in-1-Y8.zip
+          if-no-files-found: error
+          retention-days: 14
