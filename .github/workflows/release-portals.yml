@@ -41,11 +41,12 @@ jobs:
       - name: Package Y8 HTML5 game (index.html at ZIP root)
         run: |
           cd dist
-          zip -r ../Hero-Card-Arcade-4-in-1-Y8.zip .
+          zip -r ../Hero-Card-Arcade-4-in-1-Y8.zip *
 
       - name: Verify Y8 ZIP package
         run: |
           test -f Hero-Card-Arcade-4-in-1-Y8.zip
+          unzip -Z1 Hero-Card-Arcade-4-in-1-Y8.zip | grep -qx 'index.html'
           unzip -t Hero-Card-Arcade-4-in-1-Y8.zip
 
       - name: Upload Y8 ZIP artifact
@@ -80,11 +81,12 @@ jobs:
       - name: Package GamePix HTML5 game (index.html at ZIP root)
         run: |
           cd dist
-          zip -r ../Hero-Card-Arcade-4-in-1-GamePix.zip .
+          zip -r ../Hero-Card-Arcade-4-in-1-GamePix.zip *
 
       - name: Verify GamePix ZIP package
         run: |
           test -f Hero-Card-Arcade-4-in-1-GamePix.zip
+          unzip -Z1 Hero-Card-Arcade-4-in-1-GamePix.zip | grep -qx 'index.html'
           unzip -t Hero-Card-Arcade-4-in-1-GamePix.zip
 
       - name: Upload GamePix ZIP artifact

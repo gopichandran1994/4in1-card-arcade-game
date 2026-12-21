@@ -43,11 +43,12 @@ jobs:
       - name: Package HTML5 game (index.html at ZIP root)
         run: |
           cd dist
-          zip -r ../Hero-Card-Arcade-4-in-1-Y8.zip .
+          zip -r ../Hero-Card-Arcade-4-in-1-Y8.zip *
 
       - name: Verify ZIP package
         run: |
           test -f Hero-Card-Arcade-4-in-1-Y8.zip
+          unzip -Z1 Hero-Card-Arcade-4-in-1-Y8.zip | grep -qx 'index.html'
           unzip -l Hero-Card-Arcade-4-in-1-Y8.zip | head -n 30
           unzip -t Hero-Card-Arcade-4-in-1-Y8.zip
 
