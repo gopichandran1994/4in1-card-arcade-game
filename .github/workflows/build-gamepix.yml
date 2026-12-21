@@ -1,0 +1,85 @@
+name: Build Hero Card Arcade 4 in 1 for GamePix
+
+on:
+  push:
+    tags:
+      - 'gamepix-*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional release tag (leave blank for automatic tag)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build GamePix HTML5 package
+        run: npm run build:gamepix
+        env:
+          VITE_CLOUDFLARE_WS_URL: ${{ vars.VITE_CLOUDFLARE_WS_URL_GAMEPIX || '' }}
+
+      - name: Verify build output
+        run: |
+          test -f dist/index.html
+          echo "GamePix HTML5 build completed successfully"
+
+      - name: Package HTML5 game (index.html at ZIP root)
+        run: |
+          cd dist
+          zip -r ../Hero-Card-Arcade-4-in-1-GamePix.zip .
+
+      - name: Verify ZIP package
+        run: |
+          test -f Hero-Card-Arcade-4-in-1-GamePix.zip
+          unzip -l Hero-Card-Arcade-4-in-1-GamePix.zip | head -n 30
+          unzip -t Hero-Card-Arcade-4-in-1-GamePix.zip
+
+      - name: Upload GamePix ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 4in1-card-arcade-gamepix-html5
+          path: Hero-Card-Arcade-4-in-1-GamePix.zip
+
+      - name: Determine release tag
+        id: meta
+        env:
+          INPUT_TAG: ${{ inputs.release_tag }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          elif [ "$REF_TYPE" = "tag" ]; then
+            TAG="$REF_NAME"
+          else
+            TAG="gamepix-build-${RUN_NUMBER}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GamePix package as GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: Hero Card Arcade 4 in 1 - GamePix (${{ steps.meta.outputs.tag }})
+          files: Hero-Card-Arcade-4-in-1-GamePix.zip
+          make_latest: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

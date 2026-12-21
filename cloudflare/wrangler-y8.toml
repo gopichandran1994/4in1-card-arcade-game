@@ -1,0 +1,17 @@
+name = "4in1-card-y8"
+main = "worker.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+PLATFORM_NAMESPACE = "y8"
+# Standard Y8 page & HTML5 iframe origins. Verify window.location.origin inside your Y8 draft iframe and append any extra subdomain if needed.
+ALLOWED_ORIGINS = "https://www.y8.com,https://y8.com,https://html5.y8.com,https://storage.y8.com,https://cdn.y8.com"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "MultiplayerRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MultiplayerRoom"]

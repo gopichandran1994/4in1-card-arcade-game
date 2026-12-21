@@ -21,8 +21,15 @@ This repository is the standalone 4-in-1 Card Arcade frontend. It preserves the 
 4. Enter the settings above and deploy.
 5. Cloudflare will assign a `*.pages.dev` address.
 
-Do not put Cloudflare API tokens in source files. Do not add the Pages URL to the multiplayer Worker allowlist until the Pages deployment URL is known and the Worker config has been updated.
+## Integrated Cloudflare Worker relay
 
-## Important status
+The `cloudflare/` folder includes:
+- `cloudflare/worker.ts` (Hibernatable Durable Objects WebSocket relay with exact-origin allowlisting and platform namespace isolation)
+- `cloudflare/wrangler-y8.toml`
+- `cloudflare/wrangler-gamepix.toml`
+- `cloudflare/wrangler-website.toml`
 
-The Pages build hosts the current game frontend for browser testing. The existing online client still needs to be migrated to the Cloudflare room protocol before online rooms are production-ready. Local game modes remain available independently.
+Set `ALLOWED_ORIGINS` in the matching Wrangler config, deploy it with `npx wrangler deploy --config cloudflare/wrangler-website.toml`, and set `VITE_CLOUDFLARE_WS_URL=wss://<worker-host>` in your Cloudflare Pages (or `.env.y8`) environment variables. When `VITE_CLOUDFLARE_WS_URL` is configured, the client automatically routes online rooms through your Cloudflare Durable Objects relay instead of public MQTT brokers.
+
+Do not put Cloudflare API tokens in source files.
+

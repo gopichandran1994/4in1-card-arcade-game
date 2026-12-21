@@ -1,0 +1,141 @@
+name: Release Y8 and GamePix HTML5 Packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional release tag (leave blank for automatic tag)'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-y8:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build Y8 HTML5 package
+        run: npm run build:y8
+        env:
+          VITE_CLOUDFLARE_WS_URL: ${{ vars.VITE_CLOUDFLARE_WS_URL_Y8 || '' }}
+
+      - name: Verify build output
+        run: test -f dist/index.html
+
+      - name: Package Y8 HTML5 game (index.html at ZIP root)
+        run: |
+          cd dist
+          zip -r ../Hero-Card-Arcade-4-in-1-Y8.zip .
+
+      - name: Verify Y8 ZIP package
+        run: |
+          test -f Hero-Card-Arcade-4-in-1-Y8.zip
+          unzip -t Hero-Card-Arcade-4-in-1-Y8.zip
+
+      - name: Upload Y8 ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 4in1-card-arcade-y8-html5
+          path: Hero-Card-Arcade-4-in-1-Y8.zip
+
+  build-gamepix:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build GamePix HTML5 package
+        run: npm run build:gamepix
+        env:
+          VITE_CLOUDFLARE_WS_URL: ${{ vars.VITE_CLOUDFLARE_WS_URL_GAMEPIX || '' }}
+
+      - name: Verify build output
+        run: test -f dist/index.html
+
+      - name: Package GamePix HTML5 game (index.html at ZIP root)
+        run: |
+          cd dist
+          zip -r ../Hero-Card-Arcade-4-in-1-GamePix.zip .
+
+      - name: Verify GamePix ZIP package
+        run: |
+          test -f Hero-Card-Arcade-4-in-1-GamePix.zip
+          unzip -t Hero-Card-Arcade-4-in-1-GamePix.zip
+
+      - name: Upload GamePix ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 4in1-card-arcade-gamepix-html5
+          path: Hero-Card-Arcade-4-in-1-GamePix.zip
+
+  publish-release:
+    needs: [build-y8, build-gamepix]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Y8 and GamePix artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Verify release ZIPs
+        run: |
+          ls -lh release-assets
+          test -f release-assets/Hero-Card-Arcade-4-in-1-Y8.zip
+          test -f release-assets/Hero-Card-Arcade-4-in-1-GamePix.zip
+
+      - name: Determine release tag
+        id: meta
+        env:
+          INPUT_TAG: ${{ inputs.release_tag }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          elif [ "$REF_TYPE" = "tag" ]; then
+            TAG="$REF_NAME"
+          else
+            TAG="portals-build-${RUN_NUMBER}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Publish Y8 and GamePix ZIPs to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: Hero Card Arcade 4 in 1 (${{ steps.meta.outputs.tag }})
+          files: |
+            release-assets/Hero-Card-Arcade-4-in-1-Y8.zip
+            release-assets/Hero-Card-Arcade-4-in-1-GamePix.zip
+          generate_release_notes: true
+          make_latest: ${{ github.event_name == 'push' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

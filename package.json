@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "tsx server.ts",
     "build": "vite build",
+    "build:pages": "vite build",
     "build:y8": "vite build --mode y8",
+    "build:gamepix": "vite build --mode gamepix",
     "start": "node server.js",
     "preview": "vite preview --host 0.0.0.0 --port 3000",
     "lint": "tsc --noEmit"

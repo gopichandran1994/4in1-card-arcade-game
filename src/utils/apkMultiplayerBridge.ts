@@ -133,6 +133,23 @@ const MQTT_BROKERS = [
   'wss://test.mosquitto.org:8081/mqtt',
 ];
 
+function getCloudflareWsBaseUrl(): string {
+  const raw = (import.meta.env.VITE_CLOUDFLARE_WS_URL || '').trim().replace(/\/+$/, '');
+  if (!raw) return '';
+  if (raw.startsWith('https://')) return `wss://${raw.slice('https://'.length)}`;
+  if (raw.startsWith('http://')) return `ws://${raw.slice('http://'.length)}`;
+  return raw;
+}
+
+function topicToCloudflarePath(topic: string): string {
+  const roomMatch = topic.match(/^cardarena\/v2\/room\/([^/]+)\/(in|out)$/i);
+  if (roomMatch) {
+    const code = roomMatch[1].toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+    return `/ws/card-arcade/${code || 'LOBBY'}`;
+  }
+  return '/ws/discovery/LOBBY';
+}
+
 function encodeRemainingLength(len: number): number[] {
   const out: number[] = [];
   do {
@@ -161,6 +178,10 @@ class P2PRealtimeBus {
   private connectWatchdog: number | null = null;
   private bc: BroadcastChannel | null = null;
   private rxBuffer: Uint8Array = new Uint8Array(0);
+  private cfSockets = new Map<string, WebSocket>();
+  private cfQueues = new Map<string, string[]>();
+  private cfPingTimers = new Map<string, number>();
+  private cfReconnectTimers = new Map<string, number>();
   public readonly clientId = `ca_${Math.random().toString(36).slice(2, 10)}`;
 
   constructor() {
@@ -189,8 +210,99 @@ class P2PRealtimeBus {
     }
   }
 
+  private ensureCfSocket(path: string): WebSocket | null {
+    const base = getCloudflareWsBaseUrl();
+    if (!base || typeof window === 'undefined') return null;
+    const existing = this.cfSockets.get(path);
+    if (
+      existing &&
+      (existing.readyState === WebSocket.OPEN || existing.readyState === WebSocket.CONNECTING)
+    ) {
+      return existing;
+    }
+
+    try {
+      const ws = new WebSocket(`${base}${path}`);
+      this.cfSockets.set(path, ws);
+
+      ws.onopen = () => {
+        const queued = this.cfQueues.get(path);
+        if (queued && queued.length > 0) {
+          while (queued.length > 0) {
+            const msg = queued.shift();
+            if (msg && ws.readyState === WebSocket.OPEN) {
+              ws.send(msg);
+            }
+          }
+        }
+        const prevPing = this.cfPingTimers.get(path);
+        if (prevPing) window.clearInterval(prevPing);
+        const pingId = window.setInterval(() => {
+          if (ws.readyState === WebSocket.OPEN) {
+            ws.send(JSON.stringify({ type: 'ping' }));
+          }
+        }, 25000);
+        this.cfPingTimers.set(path, pingId);
+      };
+
+      ws.onmessage = ev => {
+        if (typeof ev.data !== 'string') return;
+        try {
+          const parsed = JSON.parse(ev.data);
+          if (!parsed || typeof parsed !== 'object') return;
+          if (parsed.type === 'pong' || parsed.type === 'error') return;
+          if (parsed._senderCid === this.clientId) return;
+          if (typeof parsed.topic === 'string' && parsed.data !== undefined) {
+            this.dispatch(parsed.topic, parsed.data);
+          }
+        } catch {
+          // ignore malformed relay payload
+        }
+      };
+
+      ws.onerror = () => {
+        // handled in onclose
+      };
+
+      ws.onclose = () => {
+        if (this.cfSockets.get(path) === ws) {
+          this.cfSockets.delete(path);
+        }
+        const pingId = this.cfPingTimers.get(path);
+        if (pingId) {
+          window.clearInterval(pingId);
+          this.cfPingTimers.delete(path);
+        }
+        const prevReconnect = this.cfReconnectTimers.get(path);
+        if (prevReconnect) window.clearTimeout(prevReconnect);
+        // Only auto-reconnect while at least one subscription maps to this channel
+        const stillSubscribed = Array.from(this.subscriptions).some(
+          t => topicToCloudflarePath(t) === path
+        );
+        if (stillSubscribed || path === '/ws/discovery/LOBBY') {
+          const timer = window.setTimeout(() => {
+            this.cfReconnectTimers.delete(path);
+            this.ensureCfSocket(path);
+          }, 2200);
+          this.cfReconnectTimers.set(path, timer);
+        }
+      };
+
+      return ws;
+    } catch {
+      return null;
+    }
+  }
+
   private connect() {
     if (typeof window === 'undefined') return;
+    if (getCloudflareWsBaseUrl()) {
+      this.ensureCfSocket('/ws/discovery/LOBBY');
+      for (const topic of this.subscriptions) {
+        this.ensureCfSocket(topicToCloudflarePath(topic));
+      }
+      return;
+    }
     if (this.ws && (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING)) {
       return;
     }
@@ -366,6 +478,10 @@ class P2PRealtimeBus {
   public subscribe(topic: string) {
     if (!this.subscriptions.has(topic)) {
       this.subscriptions.add(topic);
+      if (getCloudflareWsBaseUrl()) {
+        this.ensureCfSocket(topicToCloudflarePath(topic));
+        return;
+      }
       this.sendSubscribePacket(topic);
     }
   }
@@ -382,6 +498,24 @@ class P2PRealtimeBus {
       this.bc?.postMessage({ topic, data });
     } catch {
       // ignore
+    }
+    if (getCloudflareWsBaseUrl()) {
+      const path = topicToCloudflarePath(topic);
+      const envelope = JSON.stringify({
+        topic,
+        data: taggedData,
+        _senderCid: this.clientId,
+      });
+      const ws = this.ensureCfSocket(path);
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(envelope);
+      } else {
+        const q = this.cfQueues.get(path) || [];
+        q.push(envelope);
+        if (q.length > 40) q.shift();
+        this.cfQueues.set(path, q);
+      }
+      return;
     }
     if (this.connected && this.ws?.readyState === WebSocket.OPEN) {
       this.sendPublishPacket(topic, payloadStr);
