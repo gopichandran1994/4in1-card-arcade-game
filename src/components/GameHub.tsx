@@ -37,7 +37,6 @@ import { getComicProfileAvatarById } from '../utils/profileAvatars';
 import { soundFx } from '../utils/audio';
 import { useMobileBackHandler } from '../utils/mobileBackNavigation';
 import { usePlatformChatLocked, useInGameChatEnabled } from '../utils/chatPreferences';
-import { isWebGamePortalHost } from '../utils/portalEnvironment';
 
 interface GameHubProps {
   onSelectGame: (game: 'COLOR_CLASH' | 'STAY_ALIVE' | 'FIVE_IN_A_ROW' | 'DONKEY') => void;
@@ -57,7 +56,6 @@ export const GameHub: React.FC<GameHubProps> = ({
   onPlayerNameChange,
 }) => {
   const isClassic = visualTheme === 'classic';
-  const isStaticPortal = isWebGamePortalHost();
   const [savedGames, setSavedGames] = useState(() => getAllSavedSoloGames());
   const [isCareerStatsOpen, setIsCareerStatsOpen] = useState(false);
   const [isDailyHubOpen, setIsDailyHubOpen] = useState(false);
@@ -155,7 +153,7 @@ export const GameHub: React.FC<GameHubProps> = ({
 
   return (
     <div
-      className={`min-h-screen w-full flex flex-col justify-between select-none overflow-x-hidden transition-colors duration-300 ${
+      className={`min-h-screen w-full flex flex-col justify-between select-none overflow-x-clip touch-pan-y transition-colors duration-300 ${
         isClassic
           ? 'bg-gradient-to-b from-slate-950 via-slate-900 to-emerald-950 text-slate-100 font-sans'
           : 'bg-slate-950 comic-dots text-white'
@@ -588,9 +586,7 @@ export const GameHub: React.FC<GameHubProps> = ({
         <div className="text-center mb-5 sm:mb-7">
           <div className="text-xs font-bold text-amber-400 uppercase tracking-widest mb-1">
             {isClassic
-              ? isStaticPortal
-                ? '4-in-1 Classic & Illustrated Editions · Smart AI & Pass-and-Play'
-                : '4-in-1 Classic & Illustrated Editions · Solo AI & Live Online Rooms'
+              ? '4-in-1 Classic & Illustrated Editions · Solo AI & Live Online Rooms'
               : '4-in-1 Card Clash Suite · Choose Your Table'}
           </div>
           <h2
@@ -620,7 +616,7 @@ export const GameHub: React.FC<GameHubProps> = ({
             <div className="flex items-center justify-between mb-3 text-xs font-bold">
               <span className="text-red-400 uppercase tracking-wider">01 · Featured Card Game</span>
               <span className="text-amber-300 flex items-center gap-1">
-                <Users className="w-3.5 h-3.5" /> {isStaticPortal ? '2–10 Players · Smart AI' : '2–10 Players · Solo & Online'}
+                <Users className="w-3.5 h-3.5" /> 2–10 Players · Solo & Online
               </span>
             </div>
 
@@ -653,9 +649,7 @@ export const GameHub: React.FC<GameHubProps> = ({
                 01. Color Clash
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 font-medium mt-1 mb-4">
-                {isStaticPortal
-                  ? 'Match colors, numbers, and Action cards across a semi-circle card table! Play Solo against 1–9 smart AI bots with Easy, Medium & Hard difficulty!'
-                  : 'Match colors, numbers, and Action cards across a semi-circle card table! Play Solo vs 1–9 smart AI bots or host/join 2–10 player Online Rooms!'}
+                Match colors, numbers, and Action cards across a semi-circle card table! Play Solo vs 1–9 smart AI bots or host/join 2–10 player Online Rooms!
               </p>
 
               {savedGames.COLOR_CLASH && (
@@ -735,9 +729,7 @@ export const GameHub: React.FC<GameHubProps> = ({
                 02. Stay Alive
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 font-medium mt-1 mb-4">
-                {isStaticPortal
-                  ? 'Fast-paced card survival! Play number cards up to 21, unleash Wilds & Bombs, and protect your 5 A-L-I-V-E lives against 1–5 smart AI bots!'
-                  : 'Fast-paced card survival! Play number cards up to 21, unleash Wilds & Bombs, and protect your 5 A-L-I-V-E lives against 1–5 AI Bots or Friends online!'}
+                Fast-paced card survival! Play number cards up to 21, unleash Wilds & Bombs, and protect your 5 A-L-I-V-E lives against 1–5 AI Bots or Friends online!
               </p>
 
               {savedGames['STAY_ALIVE'] && (
@@ -784,7 +776,7 @@ export const GameHub: React.FC<GameHubProps> = ({
             <div className="flex items-center justify-between mb-3 text-xs font-bold">
               <span className="text-amber-400 uppercase tracking-wider">03 · Board &amp; Card Strategy</span>
               <span className="text-amber-300 flex items-center gap-1">
-                <Swords className="w-3.5 h-3.5" /> {isStaticPortal ? '1–4 Bots · 2v2 Teams · Pass & Play' : '1–4 Bots · 2v2 Teams · Online'}
+                <Swords className="w-3.5 h-3.5" /> 1–4 Bots · 2v2 Teams · Online
               </span>
             </div>
 
@@ -803,9 +795,7 @@ export const GameHub: React.FC<GameHubProps> = ({
               <div className="w-full px-3 py-1.5 bg-slate-950/95 border-t border-amber-400/30 text-[11px] font-bold text-amber-200 flex items-center justify-center gap-1.5 truncate">
                 <Swords className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                 <span className="truncate">
-                  {isStaticPortal
-                    ? 'Solo vs 1–4 Bots · 2v2 Teams · Local Pass & Play'
-                    : 'Solo vs 1–4 Bots · 2v2 Teams · Online Rooms'}
+                  Solo vs 1–4 Bots · 2v2 Teams · Online Rooms
                 </span>
               </div>
             </div>
@@ -821,9 +811,7 @@ export const GameHub: React.FC<GameHubProps> = ({
                 03. 5-in-a-Row
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 font-medium mt-1 mb-4">
-                {isStaticPortal
-                  ? 'Play Solo vs 1 to 4 AI Bots, team up in 2 vs. 2 Team Match (4 Players), or share the screen in Local Pass & Play on the 10×10 board!'
-                  : 'Play Solo vs 1 to 4 AI Bots, team up in 2 vs. 2 Team Match (4 Players), or play Online 1 vs Friends & Bots up to 4 players on the 10×10 board!'}
+                Play Solo vs 1 to 4 AI Bots, team up in 2 vs. 2 Team Match (4 Players), or play Online 1 vs Friends & Bots up to 4 players on the 10×10 board!
               </p>
 
               {savedGames.FIVE_IN_A_ROW && (
@@ -891,11 +879,7 @@ export const GameHub: React.FC<GameHubProps> = ({
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 <span className="truncate">
                   {isClassic
-                    ? isStaticPortal
-                      ? '2D Classic Cards · Static 2D Table · Smart AI'
-                      : '2D Classic Cards · Static 2D Table · Online'
-                    : isStaticPortal
-                    ? '3D Foil Cards · 4 Original Themes · Smart AI'
+                    ? '2D Classic Cards · Static 2D Table · Online'
                     : '3D Foil Cards · 3D Semi-Circle Table · Online'}
                 </span>
               </div>

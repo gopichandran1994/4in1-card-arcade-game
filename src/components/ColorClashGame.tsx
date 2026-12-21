@@ -61,7 +61,6 @@ import {
   gameStorageGet,
   gameStorageSet,
   getInviteQueryParam,
-  isWebGamePortalHost,
   isLocalWifiModeAvailable,
 } from '../utils/portalEnvironment';
 import { GameLogoBanner } from './GameLogoBanner';
@@ -760,11 +759,10 @@ export const ColorClashGame: React.FC<ColorClashGameProps> = ({
   onBackToHub,
 }) => {
   const isClassic = visualTheme === 'classic';
-  const isStaticPortal = isWebGamePortalHost();
+  const localWifiAvailable = isLocalWifiModeAvailable();
 
   // Mode: 'SOLO' (Offline vs 1-9 Bots), 'WIFI' (Local Same-WiFi Multiplayer), or 'ONLINE' (Multiplayer Room)
   const [playMode, setPlayMode] = useState<'SOLO' | 'WIFI' | 'ONLINE'>(() => {
-    if (isStaticPortal) return 'SOLO';
     try {
       if (getInviteQueryParam('cc_room')) return 'ONLINE';
     } catch {
@@ -1789,7 +1787,7 @@ export const ColorClashGame: React.FC<ColorClashGameProps> = ({
       className={`${
         isInMatch
           ? 'h-[100dvh] max-h-[100dvh] overflow-hidden'
-          : 'min-h-[100dvh] overflow-x-hidden'
+          : 'min-h-[100dvh] overflow-x-clip touch-pan-y'
       } w-full flex flex-col justify-between select-none transition-colors duration-300 ${
         isClassic
           ? 'bg-[#14532d] text-white font-sans'
@@ -1962,60 +1960,58 @@ export const ColorClashGame: React.FC<ColorClashGameProps> = ({
               />
             </div>
 
-            {!isStaticPortal && (
-              <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-950 border border-slate-800 w-full sm:w-auto">
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundFx.playButton();
-                    if (onlineRoom) handleLeaveOnlineRoom();
-                    setPlayMode('SOLO');
-                  }}
-                  className={`px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap ${
-                    playMode === 'SOLO'
-                      ? 'bg-emerald-400 text-slate-950 shadow'
-                      : 'text-slate-300 hover:text-white'
-                  }`}
-                >
-                  <Bot className="w-4 h-4 shrink-0" />
-                  <span>Solo vs. Bots</span>
-                </button>
-                {isLocalWifiModeAvailable() && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundFx.playButton();
-                    setPlayMode('WIFI');
-                    socket?.emit('wifi:list_rooms');
-                  }}
-                  className={`px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap ${
-                    playMode === 'WIFI'
-                      ? 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 shadow'
-                      : 'text-emerald-300 hover:text-white'
-                  }`}
-                >
-                  <Wifi className="w-4 h-4 shrink-0" />
-                  <span>Local Wi-Fi</span>
-                </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundFx.playButton();
-                    setPlayMode('ONLINE');
-                    socket?.emit('cc:list_rooms');
-                  }}
-                  className={`px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap ${
-                    playMode === 'ONLINE'
-                      ? 'bg-sky-400 text-slate-950 shadow'
-                      : 'text-slate-300 hover:text-white'
-                  }`}
-                >
-                  <Globe className="w-4 h-4 shrink-0" />
-                  <span>Online Rooms</span>
-                </button>
-              </div>
-            )}
+            <div className={`grid ${localWifiAvailable ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5 p-1 rounded-xl bg-slate-950 border border-slate-800 w-full sm:w-auto`}>
+              <button
+                type="button"
+                onClick={() => {
+                  soundFx.playButton();
+                  if (onlineRoom) handleLeaveOnlineRoom();
+                  setPlayMode('SOLO');
+                }}
+                className={`px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap ${
+                  playMode === 'SOLO'
+                    ? 'bg-emerald-400 text-slate-950 shadow'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                <Bot className="w-4 h-4 shrink-0" />
+                <span>Solo vs. Bots</span>
+              </button>
+              {localWifiAvailable && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundFx.playButton();
+                  setPlayMode('WIFI');
+                  socket?.emit('wifi:list_rooms');
+                }}
+                className={`px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap ${
+                  playMode === 'WIFI'
+                    ? 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 shadow'
+                    : 'text-emerald-300 hover:text-white'
+                }`}
+              >
+                <Wifi className="w-4 h-4 shrink-0" />
+                <span>Local Wi-Fi</span>
+              </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  soundFx.playButton();
+                  setPlayMode('ONLINE');
+                  socket?.emit('cc:list_rooms');
+                }}
+                className={`px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap ${
+                  playMode === 'ONLINE'
+                    ? 'bg-sky-400 text-slate-950 shadow'
+                    : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                <Globe className="w-4 h-4 shrink-0" />
+                <span>Online Rooms</span>
+              </button>
+            </div>
           </div>
 
           {/* =============================================================== */}

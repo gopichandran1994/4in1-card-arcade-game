@@ -19,7 +19,7 @@ import { BeginnersGuidePreviewModal } from './BeginnersGuidePreviewModal';
 import { ResumeSavedGameBanner } from './GamePauseSaveModal';
 import { SavedGameEnvelope } from '../utils/savedGamesManager';
 import { BotCountStepper } from './BotCountStepper';
-import { isWebGamePortalHost } from '../utils/portalEnvironment';
+import { isLocalWifiModeAvailable } from '../utils/portalEnvironment';
 
 interface TitleScreenProps {
   onStartGame: (settings: GameSettings) => void;
@@ -46,10 +46,10 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   onResumeSavedGame,
   onDiscardSavedGame,
 }) => {
-  const isStaticPortal = isWebGamePortalHost();
+  const localWifiAvailable = isLocalWifiModeAvailable();
   const [mode, setMode] = useState<GameMode>(() => {
     const init = initialSettings.mode || 'solo';
-    if (isStaticPortal && (init === 'online' || init === 'wifi')) return 'solo';
+    if (!localWifiAvailable && init === 'wifi') return 'solo';
     return init;
   });
   const [botCount, setBotCount] = useState<1 | 2 | 3 | 4>(initialSettings.botCount || 1);
@@ -98,7 +98,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   };
 
   return (
-    <div className="relative min-h-[calc(100vh-57px)] w-full flex flex-col items-center justify-center p-3 sm:p-6 comic-dots overflow-hidden">
+    <div className="relative min-h-[calc(100vh-57px)] w-full flex flex-col items-center justify-center p-3 sm:p-6 comic-dots overflow-x-clip touch-pan-y">
       <BeginnersGuidePreviewModal
         isOpen={showBeginnersGuide}
         onClose={() => setShowBeginnersGuide(false)}
@@ -144,11 +144,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         {/* Tagline kicker */}
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-amber-300 text-xs font-semibold">
           <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-          <span>
-            {isStaticPortal
-              ? 'Solo vs 1–4 Bots · 2v2 Teams (4P) · Pass & Play'
-              : 'Solo vs 1–4 Bots · 2v2 Teams (4P) · Online Friends & Bots'}
-          </span>
+          <span>Solo vs 1–4 Bots · 2v2 Teams (4P) · Online Friends & Bots</span>
         </div>
 
         {/* Main Title Typography */}
@@ -166,7 +162,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
             Select Game Mode
           </label>
-            <div className={`grid grid-cols-2 ${isStaticPortal ? 'sm:grid-cols-3' : 'sm:grid-cols-5'} gap-2`}>
+            <div className={`grid grid-cols-2 ${localWifiAvailable ? 'sm:grid-cols-5' : 'sm:grid-cols-4'} gap-2`}>
               {/* 1. Solo vs 1 to 4 Bots */}
               <button
                 type="button"
@@ -203,8 +199,8 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                 <span className="text-[10px] text-slate-400">4 Players · 2 Teams</span>
               </button>
 
-              {/* 3. Local Wi-Fi Multiplayer (Hidden on static portals without Node backend) */}
-              {!isStaticPortal && (
+              {/* 3. Local Wi-Fi Multiplayer (Website / APK only) */}
+              {localWifiAvailable && (
                 <button
                   type="button"
                   onClick={() => {
@@ -223,25 +219,23 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                 </button>
               )}
 
-              {/* 4. Online 1 vs Friends / Bots (Hidden on static portals without Node backend) */}
-              {!isStaticPortal && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundFx.playButton();
-                    setMode('online');
-                  }}
-                  className={`p-2.5 rounded-2xl border-2 flex flex-col items-center gap-1 transition-all active:scale-95 cursor-pointer ${
-                    mode === 'online'
-                      ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 shadow-lg'
-                      : 'bg-slate-800/60 border-slate-700 text-slate-400 hover:bg-slate-800'
-                  }`}
-                >
-                  <Globe className="w-5 h-5" />
-                  <span className="font-comic text-sm sm:text-base tracking-wide leading-none">Online Clash</span>
-                  <span className="text-[10px] text-slate-400">Friends & Bots (2–4P)</span>
-                </button>
-              )}
+              {/* 4. Online 1 vs Friends / Bots (Available everywhere via Cloudflare Worker / P2P) */}
+              <button
+                type="button"
+                onClick={() => {
+                  soundFx.playButton();
+                  setMode('online');
+                }}
+                className={`p-2.5 rounded-2xl border-2 flex flex-col items-center gap-1 transition-all active:scale-95 cursor-pointer ${
+                  mode === 'online'
+                    ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 shadow-lg'
+                    : 'bg-slate-800/60 border-slate-700 text-slate-400 hover:bg-slate-800'
+                }`}
+              >
+                <Globe className="w-5 h-5" />
+                <span className="font-comic text-sm sm:text-base tracking-wide leading-none">Online Clash</span>
+                <span className="text-[10px] text-slate-400">Friends & Bots (2–4P)</span>
+              </button>
 
               {/* 5. Local Pass & Play */}
               <button

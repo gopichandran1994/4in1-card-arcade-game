@@ -84,7 +84,6 @@ import {
   gameStorageGet,
   gameStorageSet,
   getInviteQueryParam,
-  isWebGamePortalHost,
   isLocalWifiModeAvailable,
 } from '../utils/portalEnvironment';
 import { usePlatformChatLocked, useInGameChatEnabled } from '../utils/chatPreferences';
@@ -492,7 +491,7 @@ export const DonkeyMasterGame: React.FC<DonkeyMasterGameProps> = ({
   const [showChatDrawer, setShowChatDrawer] = useState<boolean>(false);
   const [chatInput, setChatInput] = useState<string>('');
   const [copiedRoomId, setCopiedRoomId] = useState<boolean>(false);
-  const isStaticPortal = isWebGamePortalHost();
+  const localWifiAvailable = isLocalWifiModeAvailable();
   const [cardsTheme, setCardsTheme] = useState<DonkeyCardThemeId>(() =>
     normalizeDonkeyCardTheme(gameStorageGet('donkey_cards_theme'))
   );
@@ -2875,7 +2874,7 @@ export const DonkeyMasterGame: React.FC<DonkeyMasterGameProps> = ({
     const selectedAvatar = getAvatarInfo(selectedAvatarId);
     return (
       <div
-        className={`min-h-screen w-full text-slate-100 flex flex-col justify-between p-3 sm:p-6 select-none overflow-x-hidden ${
+        className={`min-h-screen w-full text-slate-100 flex flex-col justify-between p-3 sm:p-6 select-none overflow-x-clip touch-pan-y ${
           isClassic
             ? 'bg-gradient-to-b from-[#0b0f17] via-[#111827] to-[#07090e]'
             : 'bg-[radial-gradient(circle_at_50%_20%,#3b1d7a_0%,#190d36_55%,#090414_100%)]'
@@ -3166,62 +3165,60 @@ export const DonkeyMasterGame: React.FC<DonkeyMasterGameProps> = ({
                 : 'bg-gradient-to-b from-[#26174a] to-[#160d2e] border-2 border-amber-400/80'
             }`}
           >
-            {/* Mode Switcher Tabs (Hidden on static portals without Node backend) */}
-            {!isStaticPortal && (
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-1 sm:gap-1.5 p-1 rounded-xl bg-[#0d1018] border border-purple-500/30 mb-3.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundFx.playButton();
-                    setSetupTab('SOLO');
-                  }}
-                  className={`py-2 px-1 sm:px-2 rounded-lg font-extrabold text-[10px] sm:text-xs uppercase tracking-wide flex items-center justify-center gap-1 cursor-pointer text-center leading-tight ${
-                    setupTab === 'SOLO'
-                      ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow'
-                      : 'text-purple-200 hover:text-white'
-                  }`}
-                >
-                  <Bot className="w-3.5 h-3.5 shrink-0" />
-                  <span>Solo AI</span>
-                </button>
-                {isLocalWifiModeAvailable() && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundFx.playButton();
-                    setSetupTab('WIFI');
-                    socketRef.current?.emit('wifi:list_rooms');
-                  }}
-                  className={`py-2 px-1 sm:px-2 rounded-lg font-extrabold text-[10px] sm:text-xs uppercase tracking-wide flex items-center justify-center gap-1 cursor-pointer text-center leading-tight ${
-                    setupTab === 'WIFI'
-                      ? 'bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 shadow'
-                      : 'text-emerald-300 hover:text-white'
-                  }`}
-                >
-                  <Wifi className="w-3.5 h-3.5 shrink-0" />
-                  <span className="sm:hidden">Wi-Fi</span>
-                  <span className="hidden sm:inline">Local Wi-Fi</span>
-                </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    soundFx.playButton();
-                    setSetupTab('MULTIPLAYER');
-                    socketRef.current?.emit('donkey:list_rooms');
-                  }}
-                  className={`py-2 px-1 sm:px-2 rounded-lg font-extrabold text-[10px] sm:text-xs uppercase tracking-wide flex items-center justify-center gap-1 cursor-pointer text-center leading-tight ${
-                    setupTab === 'MULTIPLAYER'
-                      ? 'bg-gradient-to-r from-purple-500 to-indigo-500 text-white shadow'
-                      : 'text-purple-200 hover:text-white'
-                  }`}
-                >
-                  <Users className="w-3.5 h-3.5 shrink-0" />
-                  <span className="sm:hidden">Online</span>
-                  <span className="hidden sm:inline">Online Rooms</span>
-                </button>
-              </div>
-            )}
+            {/* Mode Switcher Tabs */}
+            <div className={`grid ${localWifiAvailable ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2'} gap-1 sm:gap-1.5 p-1 rounded-xl bg-[#0d1018] border border-purple-500/30 mb-3.5`}>
+              <button
+                type="button"
+                onClick={() => {
+                  soundFx.playButton();
+                  setSetupTab('SOLO');
+                }}
+                className={`py-2 px-1 sm:px-2 rounded-lg font-extrabold text-[10px] sm:text-xs uppercase tracking-wide flex items-center justify-center gap-1 cursor-pointer text-center leading-tight ${
+                  setupTab === 'SOLO'
+                    ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow'
+                    : 'text-purple-200 hover:text-white'
+                }`}
+              >
+                <Bot className="w-3.5 h-3.5 shrink-0" />
+                <span>Solo AI</span>
+              </button>
+              {localWifiAvailable && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundFx.playButton();
+                  setSetupTab('WIFI');
+                  socketRef.current?.emit('wifi:list_rooms');
+                }}
+                className={`py-2 px-1 sm:px-2 rounded-lg font-extrabold text-[10px] sm:text-xs uppercase tracking-wide flex items-center justify-center gap-1 cursor-pointer text-center leading-tight ${
+                  setupTab === 'WIFI'
+                    ? 'bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 shadow'
+                    : 'text-emerald-300 hover:text-white'
+                }`}
+              >
+                <Wifi className="w-3.5 h-3.5 shrink-0" />
+                <span className="sm:hidden">Wi-Fi</span>
+                <span className="hidden sm:inline">Local Wi-Fi</span>
+              </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  soundFx.playButton();
+                  setSetupTab('MULTIPLAYER');
+                  socketRef.current?.emit('donkey:list_rooms');
+                }}
+                className={`py-2 px-1 sm:px-2 rounded-lg font-extrabold text-[10px] sm:text-xs uppercase tracking-wide flex items-center justify-center gap-1 cursor-pointer text-center leading-tight ${
+                  setupTab === 'MULTIPLAYER'
+                    ? 'bg-gradient-to-r from-purple-500 to-indigo-500 text-white shadow'
+                    : 'text-purple-200 hover:text-white'
+                }`}
+              >
+                <Users className="w-3.5 h-3.5 shrink-0" />
+                <span className="sm:hidden">Online</span>
+                <span className="hidden sm:inline">Online Rooms</span>
+              </button>
+            </div>
 
             {setupTab === 'SOLO' ? (
               <div className="space-y-3.5">

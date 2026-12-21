@@ -54,7 +54,6 @@ import { recordCareerMatchResult } from '../utils/careerStatsManager';
 import { getGameLogo } from '../utils/gameLogos';
 import {
   getInviteQueryParam,
-  isWebGamePortalHost,
   isLocalWifiModeAvailable,
 } from '../utils/portalEnvironment';
 import { TableEmoteOverlay } from './TableEmoteOverlay';
@@ -183,7 +182,7 @@ export const StayAliveGame: React.FC<StayAliveGameProps> = ({
   onOpenShareModal,
 }) => {
   const isClassic = visualTheme === 'classic';
-  const isStaticPortal = isWebGamePortalHost();
+  const localWifiAvailable = isLocalWifiModeAvailable();
 
   // Navigation & Setup State
   const [tabMode, setTabMode] = useState<'SOLO' | 'WIFI' | 'MULTI'>('SOLO');
@@ -1079,7 +1078,7 @@ export const StayAliveGame: React.FC<StayAliveGameProps> = ({
 
   return (
     <div
-      className={`min-h-[100dvh] w-full flex flex-col justify-between select-none overflow-x-hidden ${
+      className={`min-h-[100dvh] w-full flex flex-col justify-between select-none overflow-x-clip touch-pan-y ${
         isClassic
           ? 'bg-gradient-to-b from-[#073b22] via-[#062d1a] to-[#041d10] text-slate-100 font-sans'
           : `bg-amber-400 comic-dots-dark text-slate-950 transition-colors duration-300 ${
@@ -1397,68 +1396,66 @@ export const StayAliveGame: React.FC<StayAliveGameProps> = ({
                 </div>
               </div>
 
-              {/* Compact Mode Tabs: SOLO vs LOCAL WI-FI vs MULTIPLAYER (Hidden on static portals without Node backend) */}
-              {!isStaticPortal && (
-                <div className="grid grid-cols-3 gap-1.5 sm:gap-2 mb-3">
-                  <button
-                    type="button"
-                    onClick={() => setTabMode('SOLO')}
-                    className={`py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition ${
-                      isClassic
-                        ? tabMode === 'SOLO'
-                          ? 'bg-emerald-500 text-slate-950 font-bold text-xs sm:text-sm shadow-sm'
-                          : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 font-semibold text-xs sm:text-sm'
-                        : tabMode === 'SOLO'
-                        ? 'bg-amber-400 text-slate-950 border-3 border-slate-950 font-comic text-sm sm:text-lg comic-shadow-sm'
-                        : 'bg-slate-200 text-slate-600 hover:bg-slate-300 border-3 border-slate-950 font-comic text-sm sm:text-lg'
-                    }`}
-                  >
-                    <Bot className="w-4 h-4 shrink-0" />
-                    <span className="sm:hidden">SOLO</span>
-                    <span className="hidden sm:inline">SOLO VS BOTS</span>
-                  </button>
-                  {isLocalWifiModeAvailable() && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundFx.playButton();
-                      setTabMode('WIFI');
-                      socket?.emit('wifi:list_rooms');
-                    }}
-                    className={`py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition ${
-                      isClassic
-                        ? tabMode === 'WIFI'
-                          ? 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-sm'
-                          : 'bg-slate-800 text-emerald-300 hover:bg-slate-700 border border-slate-700 font-semibold text-xs sm:text-sm'
-                        : tabMode === 'WIFI'
-                        ? 'bg-emerald-400 text-slate-950 border-3 border-slate-950 font-comic text-sm sm:text-lg comic-shadow-sm'
-                        : 'bg-slate-200 text-slate-600 hover:bg-slate-300 border-3 border-slate-950 font-comic text-sm sm:text-lg'
-                    }`}
-                  >
-                    <Wifi className="w-4 h-4 shrink-0" />
-                    <span className="sm:hidden">WI-FI</span>
-                    <span className="hidden sm:inline">LOCAL WI-FI</span>
-                  </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => setTabMode('MULTI')}
-                    className={`py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition ${
-                      isClassic
-                        ? tabMode === 'MULTI'
-                          ? 'bg-sky-500 text-slate-950 font-bold text-xs sm:text-sm shadow-sm'
-                          : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 font-semibold text-xs sm:text-sm'
-                        : tabMode === 'MULTI'
-                        ? 'bg-cyan-400 text-slate-950 border-3 border-slate-950 font-comic text-sm sm:text-lg comic-shadow-sm'
-                        : 'bg-slate-200 text-slate-600 hover:bg-slate-300 border-3 border-slate-950 font-comic text-sm sm:text-lg'
-                    }`}
-                  >
-                    <Users className="w-4 h-4 shrink-0" />
-                    <span className="sm:hidden">ONLINE</span>
-                    <span className="hidden sm:inline">ONLINE ROOMS</span>
-                  </button>
-                </div>
-              )}
+              {/* Compact Mode Tabs: SOLO vs (optional LOCAL WI-FI) vs ONLINE ROOMS */}
+              <div className={`grid ${localWifiAvailable ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5 sm:gap-2 mb-3`}>
+                <button
+                  type="button"
+                  onClick={() => setTabMode('SOLO')}
+                  className={`py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition ${
+                    isClassic
+                      ? tabMode === 'SOLO'
+                        ? 'bg-emerald-500 text-slate-950 font-bold text-xs sm:text-sm shadow-sm'
+                        : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 font-semibold text-xs sm:text-sm'
+                      : tabMode === 'SOLO'
+                      ? 'bg-amber-400 text-slate-950 border-3 border-slate-950 font-comic text-sm sm:text-lg comic-shadow-sm'
+                      : 'bg-slate-200 text-slate-600 hover:bg-slate-300 border-3 border-slate-950 font-comic text-sm sm:text-lg'
+                  }`}
+                >
+                  <Bot className="w-4 h-4 shrink-0" />
+                  <span className="sm:hidden">SOLO</span>
+                  <span className="hidden sm:inline">SOLO VS BOTS</span>
+                </button>
+                {localWifiAvailable && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFx.playButton();
+                    setTabMode('WIFI');
+                    socket?.emit('wifi:list_rooms');
+                  }}
+                  className={`py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition ${
+                    isClassic
+                      ? tabMode === 'WIFI'
+                        ? 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow-sm'
+                        : 'bg-slate-800 text-emerald-300 hover:bg-slate-700 border border-slate-700 font-semibold text-xs sm:text-sm'
+                      : tabMode === 'WIFI'
+                      ? 'bg-emerald-400 text-slate-950 border-3 border-slate-950 font-comic text-sm sm:text-lg comic-shadow-sm'
+                      : 'bg-slate-200 text-slate-600 hover:bg-slate-300 border-3 border-slate-950 font-comic text-sm sm:text-lg'
+                  }`}
+                >
+                  <Wifi className="w-4 h-4 shrink-0" />
+                  <span className="sm:hidden">WI-FI</span>
+                  <span className="hidden sm:inline">LOCAL WI-FI</span>
+                </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setTabMode('MULTI')}
+                  className={`py-2 px-2 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition ${
+                    isClassic
+                      ? tabMode === 'MULTI'
+                        ? 'bg-sky-500 text-slate-950 font-bold text-xs sm:text-sm shadow-sm'
+                        : 'bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 font-semibold text-xs sm:text-sm'
+                      : tabMode === 'MULTI'
+                      ? 'bg-cyan-400 text-slate-950 border-3 border-slate-950 font-comic text-sm sm:text-lg comic-shadow-sm'
+                      : 'bg-slate-200 text-slate-600 hover:bg-slate-300 border-3 border-slate-950 font-comic text-sm sm:text-lg'
+                  }`}
+                >
+                  <Users className="w-4 h-4 shrink-0" />
+                  <span className="sm:hidden">ONLINE</span>
+                  <span className="hidden sm:inline">ONLINE ROOMS</span>
+                </button>
+              </div>
 
               {/* Compact AI Difficulty Bar */}
               <div
