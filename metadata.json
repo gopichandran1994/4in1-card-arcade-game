@@ -1,8 +1,5 @@
 {
-  "name": "4in1 Card Game Arcade ",
-  "description": "Play the Complete 4-in-1 Card Game Arcade! Play all 4 games: #1 Color Clash (2D & 3D Comic, 2-10P), #2 Stay Alive (Stay under 21, Bombs & Wilds), #3 5-in-a-Row (10×10 Board), and #4 Donkey Clash (Cutting Card Shedding, 3-6P).",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "name": "Hero Card Arcade 4 in 1",
+  "description": "Imported repository shell for Hero Card Arcade 4 in 1 (gopichandran1994/4in1-card-arcade-game).",
+  "requestFramePermissions": []
 }
