@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -32,16 +32,29 @@ jobs:
         working-directory: 4in1-card-arcade
         run: bun run build:y8
 
+      - name: Verify build output
+        working-directory: 4in1-card-arcade
+        run: |
+          test -f dist/index.html
+          echo "Y8 HTML5 build completed successfully"
+
       - name: Package HTML5 game
         working-directory: 4in1-card-arcade
         run: |
           cd dist
           zip -r ../../Hero-Card-Arcade-4-in-1-Y8.zip .
 
-      - name: Upload Y8 package
-        uses: actions/upload-artifact@v4
+      - name: Verify ZIP package
+        run: |
+          test -f Hero-Card-Arcade-4-in-1-Y8.zip
+          unzip -t Hero-Card-Arcade-4-in-1-Y8.zip
+
+      - name: Publish Y8 package as GitHub Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: Hero-Card-Arcade-4-in-1-Y8
-          path: Hero-Card-Arcade-4-in-1-Y8.zip
-          if-no-files-found: error
-          retention-days: 14
+          tag_name: y8-build-${{ github.run_number }}
+          name: Hero Card Arcade 4 in 1 - Y8 Build
+          files: Hero-Card-Arcade-4-in-1-Y8.zip
+          make_latest: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
