@@ -1898,7 +1898,7 @@ export const ColorClashGame: React.FC<ColorClashGameProps> = ({
       {/* LOBBY SCREEN (SOLO VS 1-9 BOTS & ONLINE MULTIPLAYER ROOMS)            */}
       {/* ===================================================================== */}
       {activeState.gameState === 'LOBBY' ? (
-        <main className="flex-1 w-full max-w-4xl mx-auto px-3 sm:px-6 py-2.5 sm:py-5 flex flex-col items-center justify-start sm:justify-center">
+        <main className="flex-1 w-full max-w-5xl mx-auto px-2.5 sm:px-4 py-1.5 sm:py-2 flex flex-col items-center justify-start md:justify-center">
           <BeginnersGuidePreviewModal
             isOpen={isBeginnersGuideOpen}
             onClose={() => setIsBeginnersGuideOpen(false)}
@@ -1914,7 +1914,7 @@ export const ColorClashGame: React.FC<ColorClashGameProps> = ({
               soundFx.playButton();
               setIsBeginnersGuideOpen(true);
             }}
-            className="w-full max-w-3xl mb-2.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#064e3b] via-[#065f46] to-[#064e3b] hover:from-[#065f46] hover:to-[#047857] border border-emerald-400/70 flex items-center justify-between gap-2 shadow-md cursor-pointer transition active:scale-[0.99]"
+            className="w-full max-w-5xl mb-2 px-3 py-1 rounded-xl bg-gradient-to-r from-[#064e3b] via-[#065f46] to-[#064e3b] hover:from-[#065f46] hover:to-[#047857] border border-emerald-400/70 flex items-center justify-between gap-2 shadow-md cursor-pointer transition active:scale-[0.99]"
           >
             <span className="text-[11px] sm:text-xs font-extrabold text-emerald-50 flex items-center gap-1.5 truncate">
               <Eye className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
@@ -1926,7 +1926,7 @@ export const ColorClashGame: React.FC<ColorClashGameProps> = ({
           </button>
 
           {savedColorClashGame && !onlineRoom && (
-            <div className="w-full max-w-3xl">
+            <div className="w-full max-w-5xl mb-1.5">
               <ResumeSavedGameBanner
                 gameName="Color Clash"
                 savedAt={savedColorClashGame.savedAt}
@@ -1938,292 +1938,292 @@ export const ColorClashGame: React.FC<ColorClashGameProps> = ({
             </div>
           )}
 
-          {/* Player Name & Mode Tabs (Lobby Only) */}
-          <div
-            className={`w-full max-w-3xl mb-3 sm:mb-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3 p-3 sm:p-4 rounded-2xl transition ${
-              isClassic
-                ? 'bg-slate-900/95 border-2 border-slate-700 shadow-lg'
-                : 'bg-slate-900/95 border-2 border-amber-400/80 comic-shadow'
-            }`}
-          >
-            <div className="flex items-center gap-2.5 flex-1">
-              <span className="text-xs sm:text-sm font-black text-amber-300 uppercase tracking-wide whitespace-nowrap">
-                Your Name:
-              </span>
-              <input
-                type="text"
-                value={playerName}
-                maxLength={18}
-                onChange={e => onPlayerNameChange(e.target.value)}
-                placeholder="Enter your name"
-                className="w-full px-3.5 py-2 rounded-xl bg-slate-950 border-2 border-slate-700 text-white font-extrabold text-sm sm:text-base focus:outline-none focus:border-amber-400"
-              />
-            </div>
-
-            <div className={`grid ${localWifiAvailable ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5 p-1 rounded-xl bg-slate-950 border border-slate-800 w-full sm:w-auto`}>
-              <button
-                type="button"
-                onClick={() => {
-                  soundFx.playButton();
-                  if (onlineRoom) handleLeaveOnlineRoom();
-                  setPlayMode('SOLO');
-                }}
-                className={`px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap ${
-                  playMode === 'SOLO'
-                    ? 'bg-emerald-400 text-slate-950 shadow'
-                    : 'text-slate-300 hover:text-white'
+          {/* Compact 2-Column Lobby Grid (Fits cleanly inside 1280×720 / 960×540 / 800×600) */}
+          <div className="w-full max-w-5xl grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3 items-start">
+            {/* LEFT COLUMN: Player Name + Character Avatar Selector */}
+            <div className="md:col-span-5 flex flex-col gap-2">
+              <div
+                className={`w-full flex items-center gap-2 p-2.5 rounded-2xl transition ${
+                  isClassic
+                    ? 'bg-slate-900/95 border-2 border-slate-700 shadow-lg'
+                    : 'bg-slate-900/95 border-2 border-amber-400/80 comic-shadow'
                 }`}
               >
-                <Bot className="w-4 h-4 shrink-0" />
-                <span>Solo vs. Bots</span>
-              </button>
-              {localWifiAvailable && (
-              <button
-                type="button"
-                onClick={() => {
-                  soundFx.playButton();
-                  setPlayMode('WIFI');
-                  socket?.emit('wifi:list_rooms');
-                }}
-                className={`px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap ${
-                  playMode === 'WIFI'
-                    ? 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 shadow'
-                    : 'text-emerald-300 hover:text-white'
-                }`}
-              >
-                <Wifi className="w-4 h-4 shrink-0" />
-                <span>Local Wi-Fi</span>
-              </button>
-              )}
-              <button
-                type="button"
-                onClick={() => {
-                  soundFx.playButton();
-                  setPlayMode('ONLINE');
-                  socket?.emit('cc:list_rooms');
-                }}
-                className={`px-2.5 sm:px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap ${
-                  playMode === 'ONLINE'
-                    ? 'bg-sky-400 text-slate-950 shadow'
-                    : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                <Globe className="w-4 h-4 shrink-0" />
-                <span>Online Rooms</span>
-              </button>
-            </div>
-          </div>
-
-          {/* =============================================================== */}
-          {/* ANIMATED CHARACTER AVATAR SELECTOR (MALE & FEMALE CHARACTERS)   */}
-          {/* =============================================================== */}
-          <div
-            className={`w-full max-w-3xl mb-3 sm:mb-4 rounded-2xl sm:rounded-3xl p-3 sm:p-4 transition ${
-              isClassic
-                ? 'bg-slate-900/95 border-2 border-slate-700 shadow-lg'
-                : 'bg-slate-900/95 border-2 border-amber-400/90 comic-shadow'
-            }`}
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <div className="flex items-center gap-2">
-                <img
-                  src={getColorClashAvatarById(selectedAvatarId).imageUrl}
-                  alt={getColorClashAvatarById(selectedAvatarId).name}
-                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border-2 border-amber-300 shadow-md animate-char-3d shrink-0"
+                <span className="text-[11px] font-black text-amber-300 uppercase tracking-wide whitespace-nowrap">
+                  Name:
+                </span>
+                <input
+                  type="text"
+                  value={playerName}
+                  maxLength={18}
+                  onChange={e => onPlayerNameChange(e.target.value)}
+                  placeholder="Enter your name"
+                  className="w-full px-3 py-1.5 rounded-xl bg-slate-950 border-2 border-slate-700 text-white font-extrabold text-sm focus:outline-none focus:border-amber-400"
                 />
-                <div>
-                  <h4 className="text-xs sm:text-sm font-black uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                    <span>Choose Your Character Avatar</span>
-                  </h4>
-                  <p className="text-[11px] text-slate-300">
-                    Selected:{' '}
-                    <strong className="text-white">
-                      {getColorClashAvatarById(selectedAvatarId).name}
-                    </strong>{' '}
-                    ({getColorClashAvatarById(selectedAvatarId).gender === 'female' ? 'Female' : 'Male'} •{' '}
-                    {getColorClashAvatarById(selectedAvatarId).tagline})
-                  </p>
-                </div>
               </div>
 
-              {/* Coins Balance + Gender Filter Pills: All / Male / Female */}
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="px-2.5 py-1 rounded-xl bg-slate-950 border border-amber-400/70 flex items-center gap-1.5 shadow-sm">
-                  <Coins className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                  <span className="text-xs font-black text-amber-300">
-                    {arcadeProg.coins.toLocaleString()}
-                  </span>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase">Coins</span>
-                </div>
-
-                <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
-                  {(
-                    [
-                      { id: 'all', label: 'All (10)' },
-                      { id: 'male', label: '♂ Male (6)' },
-                      { id: 'female', label: '♀ Female (4)' },
-                    ] as const
-                  ).map(tab => (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => {
-                        soundFx.playButton();
-                        setAvatarGenderFilter(tab.id);
-                      }}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-black transition cursor-pointer ${
-                        avatarGenderFilter === tab.id
-                          ? 'bg-amber-400 text-slate-950 shadow'
-                          : 'text-slate-300 hover:text-white'
-                      }`}
-                    >
-                      {tab.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-cyan-200/90 bg-slate-950/70 px-3 py-1.5 rounded-xl border border-cyan-500/25">
-              <span>
-                ❄️ <strong>Alex (♂)</strong> &amp; <strong>Mia (♀)</strong> are Free · Other avatars are frozen until purchased with Coins!
-              </span>
-              <span className="text-amber-300 font-extrabold">
-                Win matches (+90 Coins) to unlock!
-              </span>
-            </div>
-
-            {avatarNotice && (
-              <div className="mb-2.5 px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-200 text-xs font-extrabold text-center animate-bounce">
-                {avatarNotice}
-              </div>
-            )}
-
-            {/* Avatar Grid */}
-            <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 pt-1">
-              {COLOR_CLASH_CHARACTER_AVATARS.filter(a =>
-                avatarGenderFilter === 'all' ? true : a.gender === avatarGenderFilter
-              ).map(avatar => {
-                const isUnlocked = isAvatarUnlocked(avatar.id, arcadeProg);
-                const isSelected = isUnlocked && avatar.id === selectedAvatarId;
-                const canAfford = arcadeProg.coins >= avatar.priceCoins;
-                return (
-                  <button
-                    key={avatar.id}
-                    type="button"
-                    onClick={() => handleSelectAvatar(avatar)}
-                    title={
-                      isUnlocked
-                        ? `Select ${avatar.name}`
-                        : `Frozen Avatar · Tap to unlock ${avatar.name} for ${avatar.priceCoins.toLocaleString()} Coins`
-                    }
-                    className={`group relative flex flex-col items-center p-1.5 rounded-2xl border-2 transition-all cursor-pointer ${
-                      isSelected
-                        ? 'bg-gradient-to-b from-amber-400/25 to-emerald-500/20 border-amber-300 shadow-[0_0_16px_rgba(251,191,36,0.55)] scale-105'
-                        : isUnlocked
-                        ? 'bg-slate-950/80 hover:bg-slate-800/90 border-slate-700 hover:border-amber-300/70'
-                        : 'bg-cyan-950/35 hover:bg-cyan-900/45 border-cyan-400/40 hover:border-amber-400/80'
-                    }`}
-                  >
-                    {/* Gender Tag Badge */}
-                    <span
-                      className={`absolute top-1 right-1 z-20 w-4 h-4 rounded-full text-[9px] font-black flex items-center justify-center border border-black/60 ${
-                        avatar.gender === 'female'
-                          ? 'bg-pink-500 text-white'
-                          : 'bg-sky-500 text-white'
-                      }`}
-                      title={avatar.gender === 'female' ? 'Female Character' : 'Male Character'}
-                    >
-                      {avatar.gender === 'female' ? '♀' : '♂'}
-                    </span>
-
-                    {/* Selected Check Badge OR Frozen Lock Badge */}
-                    {isSelected ? (
-                      <span className="absolute top-1 left-1 z-20 w-4 h-4 rounded-full bg-emerald-400 text-slate-950 text-[9px] font-black flex items-center justify-center border border-black shadow">
-                        ✓
-                      </span>
-                    ) : !isUnlocked ? (
-                      <span className="absolute top-1 left-1 z-20 w-4 h-4 rounded-full bg-cyan-400 text-slate-950 text-[9px] font-black flex items-center justify-center border border-black shadow">
-                        🔒
-                      </span>
-                    ) : null}
-
-                    <div
-                      className={`relative w-11 h-11 sm:w-12 sm:h-12 rounded-full p-0.5 transition-transform overflow-hidden ${
-                        isSelected ? 'animate-char-3d' : 'group-hover:scale-105'
-                      }`}
-                      style={{
-                        backgroundColor: isUnlocked ? avatar.ringColor : '#38bdf8',
-                        boxShadow: isSelected ? `0 0 12px ${avatar.ringColor}` : undefined,
-                      }}
-                    >
-                      <img
-                        src={avatar.imageUrl}
-                        alt={avatar.name}
-                        className={`w-full h-full rounded-full object-cover ${
-                          !isUnlocked ? 'grayscale-[55%] brightness-75 contrast-110' : ''
-                        }`}
-                      />
-                      {!isUnlocked && (
-                        <div className="absolute inset-0 rounded-full bg-cyan-500/25 backdrop-blur-[0.5px] flex items-center justify-center">
-                          <Lock className="w-4 h-4 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]" />
-                        </div>
-                      )}
+              {/* Animated Character Avatar Selector (Male & Female Characters) */}
+              <div
+                className={`w-full rounded-2xl p-2.5 sm:p-3 transition ${
+                  isClassic
+                    ? 'bg-slate-900/95 border-2 border-slate-700 shadow-lg'
+                    : 'bg-slate-900/95 border-2 border-amber-400/90 comic-shadow'
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <img
+                      src={getColorClashAvatarById(selectedAvatarId).imageUrl}
+                      alt={getColorClashAvatarById(selectedAvatarId).name}
+                      className="w-8 h-8 rounded-full object-cover border-2 border-amber-300 shadow-md animate-char-3d shrink-0"
+                    />
+                    <div className="min-w-0">
+                      <h4 className="text-[11px] font-black uppercase tracking-wider text-amber-300 flex items-center gap-1 leading-tight">
+                        <Sparkles className="w-3 h-3 text-amber-400 shrink-0" />
+                        <span className="truncate">Character Avatar</span>
+                      </h4>
+                      <p className="text-[10px] text-slate-300 truncate leading-tight">
+                        <strong className="text-white">
+                          {getColorClashAvatarById(selectedAvatarId).name}
+                        </strong>{' '}
+                        ({getColorClashAvatarById(selectedAvatarId).gender === 'female' ? '♀' : '♂'})
+                      </p>
                     </div>
+                  </div>
 
-                    <span
-                      className={`mt-1 px-2 py-0.5 rounded-full text-[9px] font-black leading-none tracking-wide text-white border ${
-                        isUnlocked
-                          ? `${avatar.pillBg} ${avatar.pillBorder}`
-                          : canAfford
-                          ? 'bg-gradient-to-r from-amber-500 to-orange-600 border-amber-200 text-slate-950'
-                          : 'bg-slate-900 border-cyan-400/50 text-cyan-200'
-                      } shadow whitespace-nowrap`}
-                    >
-                      {isUnlocked ? avatar.name : `🪙 ${avatar.priceCoins.toLocaleString()}`}
+                  {/* Coins Balance */}
+                  <div className="px-2 py-0.5 rounded-lg bg-slate-950 border border-amber-400/70 flex items-center gap-1 shadow-sm shrink-0">
+                    <Coins className="w-3 h-3 text-amber-400 shrink-0" />
+                    <span className="text-[11px] font-black text-amber-300">
+                      {arcadeProg.coins.toLocaleString()}
                     </span>
-                  </button>
-                );
-              })}
+                  </div>
+                </div>
+
+                {/* Gender Filter Bar */}
+                <div className="flex items-center justify-between gap-1.5 mb-1.5">
+                  <div className="grid grid-cols-3 gap-0.5 bg-slate-950 p-0.5 rounded-lg border border-slate-800 w-full">
+                    {(
+                      [
+                        { id: 'all', label: 'All (10)' },
+                        { id: 'male', label: '♂ Male (6)' },
+                        { id: 'female', label: '♀ Female (4)' },
+                      ] as const
+                    ).map(tab => (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => {
+                          soundFx.playButton();
+                          setAvatarGenderFilter(tab.id);
+                        }}
+                        className={`px-1.5 py-0.5 rounded-md text-[10px] font-black transition cursor-pointer ${
+                          avatarGenderFilter === tab.id
+                            ? 'bg-amber-400 text-slate-950 shadow'
+                            : 'text-slate-300 hover:text-white'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mb-1.5 text-[10px] font-bold text-cyan-200/90 bg-slate-950/70 px-2 py-1 rounded-lg border border-cyan-500/25 truncate">
+                  ❄️ <strong>Alex (♂)</strong> &amp; <strong>Mia (♀)</strong> free · Win (+90 Coins) to unlock others
+                </div>
+
+                {avatarNotice && (
+                  <div className="mb-1.5 px-2 py-1 rounded-lg bg-amber-500/20 border border-amber-400 text-amber-200 text-[10px] font-extrabold text-center animate-bounce">
+                    {avatarNotice}
+                  </div>
+                )}
+
+                {/* Avatar Grid (5 cols × 2 rows) */}
+                <div className="grid grid-cols-5 gap-1">
+                  {COLOR_CLASH_CHARACTER_AVATARS.filter(a =>
+                    avatarGenderFilter === 'all' ? true : a.gender === avatarGenderFilter
+                  ).map(avatar => {
+                    const isUnlocked = isAvatarUnlocked(avatar.id, arcadeProg);
+                    const isSelected = isUnlocked && avatar.id === selectedAvatarId;
+                    const canAfford = arcadeProg.coins >= avatar.priceCoins;
+                    return (
+                      <button
+                        key={avatar.id}
+                        type="button"
+                        onClick={() => handleSelectAvatar(avatar)}
+                        title={
+                          isUnlocked
+                            ? `Select ${avatar.name}`
+                            : `Frozen Avatar · Tap to unlock ${avatar.name} for ${avatar.priceCoins.toLocaleString()} Coins`
+                        }
+                        className={`group relative flex flex-col items-center p-1 rounded-xl border-2 transition-all cursor-pointer ${
+                          isSelected
+                            ? 'bg-gradient-to-b from-amber-400/25 to-emerald-500/20 border-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.5)] scale-[1.03]'
+                            : isUnlocked
+                            ? 'bg-slate-950/80 hover:bg-slate-800/90 border-slate-700 hover:border-amber-300/70'
+                            : 'bg-cyan-950/35 hover:bg-cyan-900/45 border-cyan-400/40 hover:border-amber-400/80'
+                        }`}
+                      >
+                        {/* Gender Tag Badge */}
+                        <span
+                          className={`absolute top-0.5 right-0.5 z-20 w-3.5 h-3.5 rounded-full text-[8px] font-black flex items-center justify-center border border-black/60 ${
+                            avatar.gender === 'female'
+                              ? 'bg-pink-500 text-white'
+                              : 'bg-sky-500 text-white'
+                          }`}
+                          title={avatar.gender === 'female' ? 'Female Character' : 'Male Character'}
+                        >
+                          {avatar.gender === 'female' ? '♀' : '♂'}
+                        </span>
+
+                        {/* Selected Check Badge OR Frozen Lock Badge */}
+                        {isSelected ? (
+                          <span className="absolute top-0.5 left-0.5 z-20 w-3.5 h-3.5 rounded-full bg-emerald-400 text-slate-950 text-[8px] font-black flex items-center justify-center border border-black shadow">
+                            ✓
+                          </span>
+                        ) : !isUnlocked ? (
+                          <span className="absolute top-0.5 left-0.5 z-20 w-3.5 h-3.5 rounded-full bg-cyan-400 text-slate-950 text-[8px] font-black flex items-center justify-center border border-black shadow">
+                            🔒
+                          </span>
+                        ) : null}
+
+                        <div
+                          className={`relative w-9 h-9 rounded-full p-0.5 transition-transform overflow-hidden ${
+                            isSelected ? 'animate-char-3d' : 'group-hover:scale-105'
+                          }`}
+                          style={{
+                            backgroundColor: isUnlocked ? avatar.ringColor : '#38bdf8',
+                            boxShadow: isSelected ? `0 0 10px ${avatar.ringColor}` : undefined,
+                          }}
+                        >
+                          <img
+                            src={avatar.imageUrl}
+                            alt={avatar.name}
+                            className={`w-full h-full rounded-full object-cover ${
+                              !isUnlocked ? 'grayscale-[55%] brightness-75 contrast-110' : ''
+                            }`}
+                          />
+                          {!isUnlocked && (
+                            <div className="absolute inset-0 rounded-full bg-cyan-500/25 backdrop-blur-[0.5px] flex items-center justify-center">
+                              <Lock className="w-3 h-3 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]" />
+                            </div>
+                          )}
+                        </div>
+
+                        <span
+                          className={`mt-0.5 px-1.5 py-0.5 rounded-full text-[8.5px] font-black leading-none tracking-wide text-white border ${
+                            isUnlocked
+                              ? `${avatar.pillBg} ${avatar.pillBorder}`
+                              : canAfford
+                              ? 'bg-gradient-to-r from-amber-500 to-orange-600 border-amber-200 text-slate-950'
+                              : 'bg-slate-900 border-cyan-400/50 text-cyan-200'
+                          } shadow whitespace-nowrap max-w-full truncate`}
+                        >
+                          {isUnlocked ? avatar.name : `🪙 ${avatar.priceCoins.toLocaleString()}`}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
-          </div>
+
+            {/* RIGHT COLUMN: Mode Tabs + Active Panel (Solo / Wi-Fi / Online) */}
+            <div className="md:col-span-7 flex flex-col gap-2">
+              {/* Mode Switcher Tabs */}
+              <div
+                className={`grid ${localWifiAvailable ? 'grid-cols-3' : 'grid-cols-2'} gap-1 p-1 rounded-xl bg-slate-950 border ${
+                  isClassic ? 'border-slate-700' : 'border-amber-400/60'
+                } w-full`}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFx.playButton();
+                    if (onlineRoom) handleLeaveOnlineRoom();
+                    setPlayMode('SOLO');
+                  }}
+                  className={`px-2.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap ${
+                    playMode === 'SOLO'
+                      ? 'bg-emerald-400 text-slate-950 shadow'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  <Bot className="w-4 h-4 shrink-0" />
+                  <span>Solo vs. Bots</span>
+                </button>
+                {localWifiAvailable && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFx.playButton();
+                    setPlayMode('WIFI');
+                    socket?.emit('wifi:list_rooms');
+                  }}
+                  className={`px-2.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap ${
+                    playMode === 'WIFI'
+                      ? 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 shadow'
+                      : 'text-emerald-300 hover:text-white'
+                  }`}
+                >
+                  <Wifi className="w-4 h-4 shrink-0" />
+                  <span>Local Wi-Fi</span>
+                </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundFx.playButton();
+                    setPlayMode('ONLINE');
+                    socket?.emit('cc:list_rooms');
+                  }}
+                  className={`px-2.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap ${
+                    playMode === 'ONLINE'
+                      ? 'bg-sky-400 text-slate-950 shadow'
+                      : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  <Globe className="w-4 h-4 shrink-0" />
+                  <span>Online Rooms</span>
+                </button>
+              </div>
 
           {playMode === 'SOLO' ? (
             /* =============================================================== */
             /* SOLO / OFFLINE VS 1-9 SMART AI BOTS PANEL                       */
             /* =============================================================== */
             <div
-              className={`w-full max-w-3xl rounded-3xl p-4 sm:p-6 ${
+              className={`w-full rounded-2xl p-3 sm:p-4 ${
                 isClassic
                   ? 'bg-slate-900/95 border-2 border-slate-700 shadow-2xl'
-                  : 'bg-slate-900/95 border-4 border-amber-400 comic-shadow-lg'
+                  : 'bg-slate-900/95 border-2 border-amber-400 comic-shadow-lg'
               }`}
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3.5 border-b border-slate-800">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800">
                 <div>
-                  <h3 className="text-base sm:text-xl font-black text-white flex items-center gap-2">
-                    <Bot className="w-5 h-5 text-amber-400 shrink-0" />
-                    <span>SOLO / OFFLINE VS. SMART AI BOTS</span>
+                  <h3 className="text-sm sm:text-base font-black text-white flex items-center gap-1.5 leading-tight">
+                    <Bot className="w-4 h-4 text-amber-400 shrink-0" />
+                    <span>SOLO VS. SMART AI BOTS</span>
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
-                    Select how many computer opponents you want to play against (1 to 9 Bots):
+                  <p className="text-[11px] text-slate-300">
+                    Choose 1 to 9 computer opponents:
                   </p>
                 </div>
-                <div className="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 font-black text-xs sm:text-sm text-center shadow">
-                  {soloBotCount + 1} Players Total (You + {soloBotCount}{' '}
+                <div className="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-[11px] text-center shadow whitespace-nowrap">
+                  {soloBotCount + 1} Players (You + {soloBotCount}{' '}
                   {soloBotCount === 1 ? 'Bot' : 'Bots'})
                 </div>
               </div>
 
               {/* Bot Count Stepper (- / + for 1 to 9 Bots) */}
-              <div className="my-3.5 sm:my-4">
-                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 mb-2">
-                  <label className="block text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-200">
-                    Number of Computer Bots:
+              <div className="my-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 mb-1">
+                  <label className="block text-[11px] font-extrabold uppercase tracking-wider text-slate-200">
+                    Computer Bots
                   </label>
-                  <span className="text-[11px] font-bold text-emerald-400">
-                    Slow 3.2s Bot Pacing (Easy to Follow)
+                  <span className="text-[10px] font-bold text-emerald-400">
+                    3.2s Bot Pacing
                   </span>
                 </div>
                 <BotCountStepper
@@ -2235,24 +2235,25 @@ export const ColorClashGame: React.FC<ColorClashGameProps> = ({
                   unitPlural="Bots"
                   subtitle={`You + ${soloBotCount} ${soloBotCount === 1 ? 'Bot' : 'Bots'} • ${soloBotCount + 1} Players Total (1–9 Bots)`}
                   theme="amber-dark"
+                  compact
                 />
               </div>
 
               {/* AI Bot Difficulty Selector (Easy / Medium / Hard) */}
-              <div className="mb-4 p-3 rounded-2xl bg-slate-950/90 border border-slate-800">
-                <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
-                  <span className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-amber-300">
-                    AI Bot Difficulty Level:
+              <div className="mb-3 p-2.5 rounded-xl bg-slate-950/90 border border-slate-800">
+                <div className="flex flex-wrap items-center justify-between gap-1 mb-1.5">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+                    AI Difficulty
                   </span>
-                  <span className="text-[11px] text-slate-300 font-semibold">
+                  <span className="text-[10px] text-slate-300 font-semibold truncate">
                     {botDifficulty === 'easy'
-                      ? '🟢 Casual & Friendly — Bots play gently so you can win!'
+                      ? '🟢 Casual & Friendly'
                       : botDifficulty === 'medium'
-                      ? '🟡 Balanced Classic — Fair mix of numbers & action cards'
-                      : '🔴 Pro Strategist — Bots play aggressive +2/+4 & combos'}
+                      ? '🟡 Balanced Classic'
+                      : '🔴 Pro Strategist'}
                   </span>
                 </div>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-3 gap-1.5">
                   {(
                     [
                       {
@@ -2260,21 +2261,21 @@ export const ColorClashGame: React.FC<ColorClashGameProps> = ({
                         title: 'EASY',
                         subtitle: 'Friendly & Relaxed',
                         activeClass:
-                          'bg-emerald-400 text-slate-950 border-white shadow-[0_0_16px_rgba(52,211,153,0.5)]',
+                          'bg-emerald-400 text-slate-950 border-white shadow-[0_0_12px_rgba(52,211,153,0.45)]',
                       },
                       {
                         id: 'medium',
                         title: 'MEDIUM',
                         subtitle: 'Balanced Classic',
                         activeClass:
-                          'bg-amber-400 text-slate-950 border-white shadow-[0_0_16px_rgba(251,191,36,0.5)]',
+                          'bg-amber-400 text-slate-950 border-white shadow-[0_0_12px_rgba(251,191,36,0.45)]',
                       },
                       {
                         id: 'hard',
                         title: 'HARD',
                         subtitle: 'Smart Pro AI',
                         activeClass:
-                          'bg-rose-500 text-white border-white shadow-[0_0_16px_rgba(244,63,94,0.5)]',
+                          'bg-rose-500 text-white border-white shadow-[0_0_12px_rgba(244,63,94,0.45)]',
                       },
                     ] as const
                   ).map(lv => (
@@ -2282,16 +2283,16 @@ export const ColorClashGame: React.FC<ColorClashGameProps> = ({
                       key={lv.id}
                       type="button"
                       onClick={() => handleChangeBotDifficulty(lv.id)}
-                      className={`py-2 px-2.5 rounded-xl border-2 flex flex-col items-center justify-center transition cursor-pointer ${
+                      className={`py-1.5 px-2 rounded-xl border-2 flex flex-col items-center justify-center transition cursor-pointer ${
                         botDifficulty === lv.id
                           ? `${lv.activeClass} scale-[1.02]`
                           : 'bg-slate-900 hover:bg-slate-800 text-slate-300 border-slate-700'
                       }`}
                     >
-                      <span className="font-black text-xs sm:text-sm tracking-wider">
+                      <span className="font-black text-xs tracking-wider">
                         {lv.title}
                       </span>
-                      <span className="text-[10px] font-bold opacity-85">{lv.subtitle}</span>
+                      <span className="text-[9.5px] font-bold opacity-85 leading-tight">{lv.subtitle}</span>
                     </button>
                   ))}
                 </div>
@@ -2300,9 +2301,9 @@ export const ColorClashGame: React.FC<ColorClashGameProps> = ({
               <button
                 type="button"
                 onClick={() => handleStartSoloGame(soloBotCount)}
-                className="w-full py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-emerald-400 via-lime-400 to-amber-400 hover:opacity-95 text-slate-950 font-black text-base sm:text-xl tracking-wide shadow-xl flex items-center justify-center gap-2 border-2 border-white cursor-pointer active:scale-98"
+                className="w-full py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-emerald-400 via-lime-400 to-amber-400 hover:opacity-95 text-slate-950 font-black text-sm sm:text-base tracking-wide shadow-xl flex items-center justify-center gap-2 border-2 border-white cursor-pointer active:scale-98"
               >
-                <Play className="w-5 h-5 sm:w-6 sm:h-6 fill-slate-950" />
+                <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-slate-950" />
                 <span>START COLOR CLASH ({soloBotCount + 1} PLAYERS)</span>
               </button>
             </div>
@@ -2310,7 +2311,7 @@ export const ColorClashGame: React.FC<ColorClashGameProps> = ({
             /* =============================================================== */
             /* ONLINE ROOM WAITING LOBBY                                       */
             /* =============================================================== */
-            <div className="w-full max-w-3xl rounded-3xl p-5 sm:p-7 bg-slate-900/95 border-2 border-sky-400 shadow-2xl">
+            <div className="w-full rounded-2xl p-4 sm:p-5 bg-slate-900/95 border-2 border-sky-400 shadow-2xl">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -2476,7 +2477,7 @@ export const ColorClashGame: React.FC<ColorClashGameProps> = ({
             /* =============================================================== */
             /* LOCAL WI-FI MULTIPLAYER AUTO-DISCOVERY PANEL                    */
             /* =============================================================== */
-            <div className="w-full max-w-3xl">
+            <div className="w-full">
               <LocalWifiLobbyPanel
                 game="COLOR_CLASH"
                 gameTitle="Color Clash"
@@ -2501,7 +2502,7 @@ export const ColorClashGame: React.FC<ColorClashGameProps> = ({
             /* =============================================================== */
             /* ONLINE MULTIPLAYER CREATE / JOIN BY CODE                        */
             /* =============================================================== */
-            <div className="w-full max-w-3xl grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="rounded-3xl bg-slate-900/95 border border-slate-700 p-5 flex flex-col justify-between shadow-xl">
                 <div>
                   <h3 className="text-lg font-black text-white flex items-center gap-2 mb-1">
@@ -2651,6 +2652,8 @@ export const ColorClashGame: React.FC<ColorClashGameProps> = ({
               </div>
             </div>
           )}
+            </div>
+          </div>
         </main>
       ) : (
         /* ===================================================================== */

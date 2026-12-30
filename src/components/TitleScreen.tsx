@@ -98,7 +98,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   };
 
   return (
-    <div className="relative min-h-[calc(100vh-57px)] w-full flex flex-col items-center justify-center p-3 sm:p-6 comic-dots overflow-x-clip touch-pan-y">
+    <div className="relative min-h-[calc(100dvh-52px)] w-full flex flex-col items-center justify-center p-2.5 sm:p-4 comic-dots overflow-x-clip touch-pan-y">
       <BeginnersGuidePreviewModal
         isOpen={showBeginnersGuide}
         onClose={() => setShowBeginnersGuide(false)}
@@ -116,19 +116,19 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           soundFx.playButton();
           setShowBeginnersGuide(true);
         }}
-        className="w-full max-w-2xl mx-auto mb-3 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#064e3b] via-[#065f46] to-[#064e3b] hover:from-[#065f46] hover:to-[#047857] border border-emerald-400/70 flex items-center justify-between gap-2 shadow-md cursor-pointer transition active:scale-[0.99]"
+        className="w-full max-w-2xl mx-auto mb-2 px-3 py-1 rounded-xl bg-gradient-to-r from-[#064e3b] via-[#065f46] to-[#064e3b] hover:from-[#065f46] hover:to-[#047857] border border-emerald-400/70 flex items-center justify-between gap-2 shadow-md cursor-pointer transition active:scale-[0.99]"
       >
-        <span className="text-[11px] sm:text-xs font-extrabold text-emerald-50 flex items-center gap-1.5 truncate">
+        <span className="text-[11px] font-extrabold text-emerald-50 flex items-center gap-1.5 truncate">
           <Eye className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
           <span className="truncate">New Player? Interactive Beginner&apos;s Guide</span>
         </span>
-        <span className="px-2.5 py-0.5 rounded-md bg-emerald-400 text-[#022c22] text-[10px] font-black uppercase tracking-wider shrink-0">
+        <span className="px-2 py-0.5 rounded-md bg-emerald-400 text-[#022c22] text-[10px] font-black uppercase tracking-wider shrink-0">
           OPEN &rarr;
         </span>
       </button>
 
       {savedGame && onResumeSavedGame && onDiscardSavedGame && (
-        <div className="w-full max-w-2xl mx-auto">
+        <div className="w-full max-w-2xl mx-auto mb-1">
           <ResumeSavedGameBanner
             gameName="5-in-a-Row"
             savedAt={savedGame.savedAt}
@@ -140,29 +140,29 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         </div>
       )}
 
-      <div className="max-w-2xl w-full flex flex-col items-center text-center space-y-3">
+      <div className="max-w-2xl w-full flex flex-col items-center text-center space-y-2">
         {/* Tagline kicker */}
-        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-amber-300 text-xs font-semibold">
-          <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-          <span>Solo vs 1–4 Bots · 2v2 Teams (4P) · Online Friends & Bots</span>
+        <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-slate-800 border border-slate-700 text-amber-300 text-[11px] font-semibold">
+          <Sparkles className="w-3 h-3 text-amber-400" />
+          <span>Solo vs 1–4 Bots · 2v2 Teams (4P) · Online Friends &amp; Bots</span>
         </div>
 
         {/* Main Title Typography */}
         <div>
-          <h1 className="font-comic text-4xl sm:text-6xl tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-200 to-amber-500 text-stroke-md leading-none drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)]">
+          <h1 className="font-comic text-3xl sm:text-5xl tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-200 to-amber-500 text-stroke-md leading-none drop-shadow-[0_4px_10px_rgba(0,0,0,0.8)]">
             5-IN-A-ROW
           </h1>
-          <div className="font-comic text-xl sm:text-3xl tracking-widest text-red-500 text-stroke-sm leading-none mt-1">
+          <div className="font-comic text-base sm:text-2xl tracking-widest text-red-500 text-stroke-sm leading-none mt-0.5">
             HERO CLASH ARENA
           </div>
         </div>
 
         {/* Mode Selector Tabs */}
-        <div className="w-full max-w-xl pt-1">
-          <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">
+        <div className="w-full max-w-xl">
+          <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
             Select Game Mode
           </label>
-            <div className={`grid grid-cols-2 ${localWifiAvailable ? 'sm:grid-cols-5' : 'sm:grid-cols-4'} gap-2`}>
+            <div className={`grid grid-cols-2 ${localWifiAvailable ? 'sm:grid-cols-5' : 'sm:grid-cols-4'} gap-1.5`}>
               {/* 1. Solo vs 1 to 4 Bots */}
               <button
                 type="button"
@@ -258,7 +258,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           </div>
 
           {/* Dynamic Mode Panel: Bot Count Selector / 2v2 Team Preview / Online Preview */}
-          <div className="w-full max-w-xl bg-slate-900/90 border-2 border-slate-700/80 rounded-2xl p-3.5 text-left space-y-2.5">
+          <div className="w-full max-w-xl bg-slate-900/90 border-2 border-slate-700/80 rounded-2xl p-2.5 sm:p-3 text-left space-y-2">
             {mode === 'solo' && (
               <div>
                 <label className="block text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-2">
@@ -506,11 +506,11 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           </div>
 
           {/* Primary Action Button */}
-          <div className="w-full max-w-xl pt-1">
+          <div className="w-full max-w-xl">
             <button
               type="button"
               onClick={handleLaunch}
-              className="w-full py-3 px-6 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-red-600 hover:from-amber-300 hover:to-red-500 text-slate-950 font-comic text-xl sm:text-2xl tracking-wider shadow-[0_6px_25px_rgba(234,179,8,0.4)] border-2 border-yellow-200 flex items-center justify-center gap-2.5 transition-transform active:scale-95 group cursor-pointer"
+              className="w-full py-2.5 px-5 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-red-600 hover:from-amber-300 hover:to-red-500 text-slate-950 font-comic text-xl sm:text-2xl tracking-wider shadow-[0_6px_25px_rgba(234,179,8,0.4)] border-2 border-yellow-200 flex items-center justify-center gap-2 transition-transform active:scale-95 group cursor-pointer"
             >
               {mode === 'wifi' ? (
                 <>

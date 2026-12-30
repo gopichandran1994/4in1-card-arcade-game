@@ -1217,19 +1217,19 @@ export const StayAliveGame: React.FC<StayAliveGameProps> = ({
                 soundFx.playButton();
                 setShowBeginnersGuide(true);
               }}
-              className="w-full max-w-3xl mb-2.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#064e3b] via-[#065f46] to-[#064e3b] hover:from-[#065f46] hover:to-[#047857] border border-emerald-400/70 flex items-center justify-between gap-2 shadow-md cursor-pointer transition active:scale-[0.99]"
+              className="w-full max-w-4xl mb-2 px-3 py-1 rounded-xl bg-gradient-to-r from-[#064e3b] via-[#065f46] to-[#064e3b] hover:from-[#065f46] hover:to-[#047857] border border-emerald-400/70 flex items-center justify-between gap-2 shadow-md cursor-pointer transition active:scale-[0.99]"
             >
-              <span className="text-[11px] sm:text-xs font-extrabold text-emerald-50 flex items-center gap-1.5 truncate">
+              <span className="text-[11px] font-extrabold text-emerald-50 flex items-center gap-1.5 truncate">
                 <Eye className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
                 <span className="truncate">New Player? Interactive Beginner&apos;s Guide</span>
               </span>
-              <span className="px-2.5 py-0.5 rounded-md bg-emerald-400 text-[#022c22] text-[10px] font-black uppercase tracking-wider shrink-0">
+              <span className="px-2 py-0.5 rounded-md bg-emerald-400 text-[#022c22] text-[10px] font-black uppercase tracking-wider shrink-0">
                 OPEN &rarr;
               </span>
             </button>
 
             {savedStayAliveGame && (
-              <div className="w-full max-w-3xl">
+              <div className="w-full max-w-4xl mb-1.5">
                 <ResumeSavedGameBanner
                   gameName="Stay Alive"
                   savedAt={savedStayAliveGame.savedAt}
@@ -1242,48 +1242,46 @@ export const StayAliveGame: React.FC<StayAliveGameProps> = ({
             )}
 
             <div
-              className={`w-full max-w-3xl p-3 sm:p-5 transition-all ${
+              className={`w-full max-w-4xl p-2.5 sm:p-4 transition-all ${
                 isClassic
                   ? 'bg-slate-900/90 border border-slate-700/80 rounded-2xl shadow-2xl text-slate-100'
-                  : 'bg-white border-4 border-slate-950 rounded-3xl comic-shadow-lg text-slate-950'
+                  : 'bg-white border-3 sm:border-4 border-slate-950 rounded-2xl sm:rounded-3xl comic-shadow-lg text-slate-950'
               }`}
             >
               {/* Compact Header Strip (No Duplicate Logo) */}
               <div
-                className={`w-full rounded-xl px-3.5 py-2.5 mb-3 flex flex-wrap items-center justify-between gap-2 ${
+                className={`w-full rounded-xl px-3 py-1.5 mb-2 flex flex-wrap items-center justify-between gap-2 ${
                   isClassic
                     ? 'bg-gradient-to-r from-emerald-900/80 via-teal-900/70 to-slate-900 border border-emerald-500/30 text-white'
-                    : 'bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 border-3 border-slate-950 text-white comic-shadow-sm'
+                    : 'bg-gradient-to-r from-red-600 via-orange-500 to-amber-500 border-2 border-slate-950 text-white comic-shadow-sm'
                 }`}
               >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h2
-                      className={
-                        isClassic
-                          ? 'font-extrabold text-xl sm:text-2xl tracking-tight text-white leading-none'
-                          : 'font-comic text-2xl sm:text-3xl tracking-wider text-stroke-sm leading-none'
-                      }
-                    >
-                      STAY ALIVE
-                    </h2>
-                    <span
-                      className={`text-[10px] px-2 py-0.5 rounded-full tracking-wider uppercase font-bold ${
-                        isClassic
-                          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
-                          : 'bg-slate-950 text-lime-400 font-comic border border-lime-400'
-                      }`}
-                    >
-                      {isClassic ? '2D Classic' : '3D Comic'}
-                    </span>
-                  </div>
-                  <p
-                    className={`text-[11px] sm:text-xs mt-0.5 truncate ${
+                <div className="min-w-0 flex items-center gap-2 flex-wrap">
+                  <h2
+                    className={
+                      isClassic
+                        ? 'font-extrabold text-lg sm:text-xl tracking-tight text-white leading-none'
+                        : 'font-comic text-xl sm:text-2xl tracking-wider text-stroke-sm leading-none'
+                    }
+                  >
+                    STAY ALIVE
+                  </h2>
+                  <span
+                    className={`text-[10px] px-2 py-0.5 rounded-full tracking-wider uppercase font-bold ${
+                      isClassic
+                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
+                        : 'bg-slate-950 text-lime-400 font-comic border border-lime-400'
+                    }`}
+                  >
+                    {isClassic ? '2D Classic' : '3D Comic'}
+                  </span>
+                  <span
+                    className={`hidden sm:inline text-[11px] truncate ${
                       isClassic ? 'text-slate-300 font-medium' : 'font-bold text-amber-100'
                     }`}
                   >
-                    Keep the Running Total ≤ 21 · Protect your 5 A-L-I-V-E lives!
-                  </p>
+                    · Keep Total ≤ 21 · Protect 5 A-L-I-V-E Lives
+                  </span>
                 </div>
               </div>
 
@@ -1297,9 +1295,9 @@ export const StayAliveGame: React.FC<StayAliveGameProps> = ({
               />
 
               {/* Compact Player Name Row */}
-              <div className="mb-3 flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+              <div className="mb-2 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2.5">
                 <label
-                  className={`text-[11px] uppercase tracking-wider shrink-0 ${
+                  className={`text-[10px] uppercase tracking-wider shrink-0 ${
                     isClassic ? 'font-bold text-slate-300' : 'font-comic text-sm text-slate-900'
                   }`}
                 >
@@ -1311,16 +1309,16 @@ export const StayAliveGame: React.FC<StayAliveGameProps> = ({
                   maxLength={18}
                   onChange={e => onPlayerNameChange(e.target.value)}
                   placeholder="Enter your name..."
-                  className={`w-full px-3.5 py-2 rounded-xl text-sm focus:outline-none ${
+                  className={`w-full px-3 py-1.5 rounded-xl text-sm focus:outline-none ${
                     isClassic
                       ? 'bg-slate-800/90 border border-slate-600 text-white font-semibold focus:ring-2 focus:ring-emerald-500'
-                      : 'bg-amber-50 border-3 border-slate-950 font-black text-slate-950 focus:ring-4 focus:ring-lime-400'
+                      : 'bg-amber-50 border-2 border-slate-950 font-black text-slate-950 focus:ring-2 focus:ring-lime-400'
                   }`}
                 />
               </div>
 
               {/* Compact 3-Column Game Mode Strip */}
-              <div className="mb-3">
+              <div className="mb-2">
                 <div className="flex items-center justify-between gap-2 mb-1">
                   <label
                     className={`text-[11px] uppercase tracking-wider ${
@@ -1398,7 +1396,7 @@ export const StayAliveGame: React.FC<StayAliveGameProps> = ({
               </div>
 
               {/* Compact Mode Tabs: SOLO vs (optional LOCAL WI-FI) vs ONLINE ROOMS */}
-              <div className={`grid ${localWifiAvailable ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5 sm:gap-2 mb-3`}>
+              <div className={`grid ${localWifiAvailable ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5 sm:gap-2 mb-2`}>
                 <button
                   type="button"
                   onClick={() => setTabMode('SOLO')}
@@ -1460,7 +1458,7 @@ export const StayAliveGame: React.FC<StayAliveGameProps> = ({
 
               {/* Compact AI Difficulty Bar */}
               <div
-                className={`mb-3 p-2.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
+                className={`mb-2 p-2 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 ${
                   isClassic
                     ? 'bg-slate-950/85 border border-slate-800'
                     : 'bg-slate-950 text-white border-3 border-slate-950'
@@ -1517,10 +1515,10 @@ export const StayAliveGame: React.FC<StayAliveGameProps> = ({
 
               {tabMode === 'SOLO' ? (
                 <div
-                  className={`rounded-2xl p-3 ${
+                  className={`rounded-2xl p-2.5 ${
                     isClassic
                       ? 'bg-slate-800/60 border border-slate-700'
-                      : 'bg-amber-50 border-3 border-slate-950'
+                      : 'bg-amber-50 border-2 border-slate-950'
                   }`}
                 >
                   {variant === 'team' ? (

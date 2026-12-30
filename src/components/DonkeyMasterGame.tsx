@@ -2874,7 +2874,7 @@ export const DonkeyMasterGame: React.FC<DonkeyMasterGameProps> = ({
     const selectedAvatar = getAvatarInfo(selectedAvatarId);
     return (
       <div
-        className={`min-h-screen w-full text-slate-100 flex flex-col justify-between p-3 sm:p-6 select-none overflow-x-clip touch-pan-y ${
+        className={`min-h-screen w-full text-slate-100 flex flex-col justify-between p-2 sm:p-3.5 select-none overflow-x-clip touch-pan-y ${
           isClassic
             ? 'bg-gradient-to-b from-[#0b0f17] via-[#111827] to-[#07090e]'
             : 'bg-[radial-gradient(circle_at_50%_20%,#3b1d7a_0%,#190d36_55%,#090414_100%)]'
@@ -2892,7 +2892,7 @@ export const DonkeyMasterGame: React.FC<DonkeyMasterGameProps> = ({
         />
 
         {/* Clean Top Header with Back Button, Donkey Clash Logo & Settings Button */}
-        <header className="w-full max-w-4xl mx-auto flex items-center justify-between gap-2 pb-2.5 border-b border-purple-500/20">
+        <header className="w-full max-w-5xl mx-auto flex items-center justify-between gap-2 pb-1.5 border-b border-purple-500/20">
           <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
@@ -2971,7 +2971,7 @@ export const DonkeyMasterGame: React.FC<DonkeyMasterGameProps> = ({
             soundFx.playButton();
             setShowBeginnersGuide(true);
           }}
-          className="w-full max-w-4xl mx-auto mt-2.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#064e3b] via-[#065f46] to-[#064e3b] hover:from-[#065f46] hover:to-[#047857] border border-emerald-400/70 flex items-center justify-between gap-2 shadow-md cursor-pointer transition active:scale-[0.99]"
+          className="w-full max-w-5xl mx-auto mt-1.5 px-3 py-1 rounded-xl bg-gradient-to-r from-[#064e3b] via-[#065f46] to-[#064e3b] hover:from-[#065f46] hover:to-[#047857] border border-emerald-400/70 flex items-center justify-between gap-2 shadow-md cursor-pointer transition active:scale-[0.99]"
         >
           <span className="text-[11px] sm:text-xs font-extrabold text-emerald-50 flex items-center gap-1.5 truncate">
             <Eye className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
@@ -2983,7 +2983,7 @@ export const DonkeyMasterGame: React.FC<DonkeyMasterGameProps> = ({
         </button>
 
         {savedDonkeyGame && (
-          <div className="w-full max-w-4xl mx-auto mt-2.5">
+          <div className="w-full max-w-5xl mx-auto mt-1.5">
             <ResumeSavedGameBanner
               gameName="Donkey Clash"
               savedAt={savedDonkeyGame.savedAt}
@@ -2996,26 +2996,26 @@ export const DonkeyMasterGame: React.FC<DonkeyMasterGameProps> = ({
         )}
 
         {/* Main Setup Card */}
-        <main className="w-full max-w-4xl mx-auto my-2.5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <main className="w-full max-w-5xl mx-auto my-auto py-1.5 grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3 items-start">
           {/* Left Column: Player Identity & Male/Female Character Avatar Picker */}
           <div
-            className={`lg:col-span-5 rounded-2xl p-3.5 sm:p-4 shadow-xl ${
+            className={`md:col-span-5 rounded-2xl p-2.5 sm:p-3 shadow-xl ${
               isClassic
                 ? 'bg-[#111622] border border-sky-500/35'
                 : 'bg-gradient-to-b from-[#26174a] to-[#160d2e] border-2 border-purple-400/80'
             }`}
           >
-            <div className="flex items-center gap-3 mb-3">
+            <div className="flex items-center gap-2.5 mb-2">
               <div
                 style={{ borderColor: selectedAvatar.ring }}
-                className="relative w-14 h-14 rounded-full p-0.5 border-2 shadow-lg shrink-0 bg-slate-900"
+                className="relative w-11 h-11 rounded-full p-0.5 border-2 shadow-lg shrink-0 bg-slate-900"
               >
                 <img
                   src={selectedAvatar.img}
                   alt={selectedAvatar.name}
                   className="w-full h-full rounded-full object-cover bg-slate-900"
                 />
-                <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[8px] uppercase shadow">
+                <span className="absolute -bottom-1 -right-1 px-1 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[7px] uppercase shadow leading-none">
                   YOU
                 </span>
               </div>
@@ -3066,17 +3066,17 @@ export const DonkeyMasterGame: React.FC<DonkeyMasterGameProps> = ({
               </div>
             </div>
 
-            <div className="mb-2 px-2.5 py-1.5 rounded-xl bg-[#0d1018] border border-cyan-400/30 text-[10px] font-bold text-cyan-200 leading-snug">
-              ❄️ <strong>Ryan (♂)</strong> &amp; <strong>Evelyn (♀)</strong> are Free · Other avatars are frozen until purchased with Coins!
+            <div className="mb-1.5 px-2 py-1 rounded-lg bg-[#0d1018] border border-cyan-400/30 text-[10px] font-bold text-cyan-200 leading-tight truncate">
+              ❄️ <strong>Ryan (♂)</strong> &amp; <strong>Evelyn (♀)</strong> free · Unlock others with Coins
             </div>
 
             {avatarNotice && (
-              <div className="mb-2 px-2.5 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-200 text-[11px] font-extrabold text-center animate-bounce">
+              <div className="mb-1.5 px-2.5 py-1 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-200 text-[10px] font-extrabold text-center animate-bounce">
                 {avatarNotice}
               </div>
             )}
 
-            <div className="grid grid-cols-5 gap-1.5">
+            <div className="grid grid-cols-5 gap-1">
               {filteredAvatars.map(av => {
                 const isUnlocked = isAvatarUnlocked(av.id, arcadeProg);
                 const isSelected = isUnlocked && av.id === selectedAvatarId;
@@ -3091,7 +3091,7 @@ export const DonkeyMasterGame: React.FC<DonkeyMasterGameProps> = ({
                         ? `Select ${av.name}`
                         : `Frozen Avatar · Tap to unlock ${av.name} for ${av.priceCoins.toLocaleString()} Coins`
                     }
-                    className={`group relative flex flex-col items-center p-1.5 rounded-xl border cursor-pointer transition ${
+                    className={`group relative flex flex-col items-center p-1 rounded-xl border cursor-pointer transition ${
                       isSelected
                         ? 'bg-purple-900/70 border-amber-400 ring-1 ring-amber-400/50'
                         : isUnlocked
@@ -3100,18 +3100,18 @@ export const DonkeyMasterGame: React.FC<DonkeyMasterGameProps> = ({
                     }`}
                   >
                     {isSelected ? (
-                      <span className="absolute top-1 left-1 z-20 w-3.5 h-3.5 rounded-full bg-emerald-400 text-slate-950 text-[8px] font-black flex items-center justify-center border border-black">
+                      <span className="absolute top-0.5 left-0.5 z-20 w-3 h-3 rounded-full bg-emerald-400 text-slate-950 text-[7px] font-black flex items-center justify-center border border-black">
                         ✓
                       </span>
                     ) : !isUnlocked ? (
-                      <span className="absolute top-1 left-1 z-20 w-3.5 h-3.5 rounded-full bg-cyan-400 text-slate-950 text-[8px] font-black flex items-center justify-center border border-black">
+                      <span className="absolute top-0.5 left-0.5 z-20 w-3 h-3 rounded-full bg-cyan-400 text-slate-950 text-[7px] font-black flex items-center justify-center border border-black">
                         🔒
                       </span>
                     ) : null}
 
                     <div
                       style={{ borderColor: isUnlocked ? av.ring : '#38bdf8' }}
-                      className="relative w-10 h-10 rounded-full p-0.5 border-2 shadow-sm overflow-hidden bg-slate-900"
+                      className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-full p-0.5 border-2 shadow-sm overflow-hidden bg-slate-900"
                     >
                       <img
                         src={av.img}
@@ -3122,12 +3122,12 @@ export const DonkeyMasterGame: React.FC<DonkeyMasterGameProps> = ({
                       />
                       {!isUnlocked && (
                         <div className="absolute inset-0 rounded-full bg-cyan-500/25 flex items-center justify-center">
-                          <Lock className="w-3.5 h-3.5 text-white drop-shadow" />
+                          <Lock className="w-3 h-3 text-white drop-shadow" />
                         </div>
                       )}
                     </div>
                     <span
-                      className={`mt-1 text-[9.5px] font-extrabold truncate max-w-full ${
+                      className={`mt-0.5 text-[9px] font-extrabold truncate max-w-full leading-tight ${
                         isUnlocked
                           ? 'text-slate-200'
                           : canAfford
@@ -3143,30 +3143,27 @@ export const DonkeyMasterGame: React.FC<DonkeyMasterGameProps> = ({
             </div>
 
             {/* Quick Rules Summary Card */}
-            <div className="mt-3 p-3 rounded-xl bg-[#0d1018] border border-purple-500/25 text-xs text-purple-200 space-y-1">
-              <div className="font-extrabold text-amber-300 flex items-center gap-1.5 text-[11px]">
-                <Sparkles className="w-3.5 h-3.5 shrink-0" />
+            <div className="mt-2 p-2 rounded-xl bg-[#0d1018] border border-purple-500/25 text-xs text-purple-200 space-y-0.5">
+              <div className="font-extrabold text-amber-300 flex items-center gap-1 text-[10px]">
+                <Sparkles className="w-3 h-3 shrink-0" />
                 <span>Quick Rules (Cutting Card Shedding)</span>
               </div>
-              <p className="text-[11px] leading-snug text-slate-300">
-                • Holder of <strong className="text-white">A♠</strong> leads the first trick.
-                <br />• Follow the led suit to discard the trick cleanly.
-                <br />• Can&apos;t follow suit? Play an off-suit{' '}
-                <strong className="text-rose-300">Cutting Card</strong> — the highest led-suit card holder picks up the pile!
+              <p className="text-[10px] leading-snug text-slate-300">
+                • <strong className="text-white">A♠</strong> leads first · Follow led suit to clear tricks · Off-suit <strong className="text-rose-300">Cutting Card</strong> forces highest led-suit player to pick up the pile.
               </p>
             </div>
           </div>
 
           {/* Right Column: Solo vs AI Bots OR Live Online Multiplayer */}
           <div
-            className={`lg:col-span-7 rounded-2xl p-3.5 sm:p-4 shadow-xl ${
+            className={`md:col-span-7 rounded-2xl p-2.5 sm:p-3 shadow-xl ${
               isClassic
                 ? 'bg-[#111622] border border-sky-500/35'
                 : 'bg-gradient-to-b from-[#26174a] to-[#160d2e] border-2 border-amber-400/80'
             }`}
           >
             {/* Mode Switcher Tabs */}
-            <div className={`grid ${localWifiAvailable ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2'} gap-1 sm:gap-1.5 p-1 rounded-xl bg-[#0d1018] border border-purple-500/30 mb-3.5`}>
+            <div className={`grid ${localWifiAvailable ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2'} gap-1 sm:gap-1.5 p-1 rounded-xl bg-[#0d1018] border border-purple-500/30 mb-2`}>
               <button
                 type="button"
                 onClick={() => {
@@ -3221,7 +3218,7 @@ export const DonkeyMasterGame: React.FC<DonkeyMasterGameProps> = ({
             </div>
 
             {setupTab === 'SOLO' ? (
-              <div className="space-y-3.5">
+              <div className="space-y-2.5">
                 {/* AI Bots Stepper (- / + for 2 to 5 Bots, 3 to 6 Total Players) */}
                 <div>
                   <div className="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-purple-300 mb-1.5">
@@ -3290,20 +3287,20 @@ export const DonkeyMasterGame: React.FC<DonkeyMasterGameProps> = ({
 
                 {/* Cards Theme Preference (Only for Comic Mode) */}
                 {!isClassic && (
-                  <div className="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-r from-[#22103f] via-[#160b2d] to-[#120726] border border-purple-400/50 flex items-center justify-between gap-3 shadow-md">
-                    <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="p-2 rounded-xl bg-gradient-to-r from-[#22103f] via-[#160b2d] to-[#120726] border border-purple-400/50 flex items-center justify-between gap-2.5 shadow-md">
+                    <div className="flex items-center gap-2 min-w-0">
                       <div
-                        className={`w-11 h-11 rounded-xl overflow-hidden border-2 ${DONKEY_CARD_THEMES[cardsTheme].borderClass} shrink-0 ${DONKEY_CARD_THEMES[cardsTheme].emblemBgClass} flex items-center justify-center text-xl shadow`}
+                        className={`w-9 h-9 rounded-lg overflow-hidden border-2 ${DONKEY_CARD_THEMES[cardsTheme].borderClass} shrink-0 ${DONKEY_CARD_THEMES[cardsTheme].emblemBgClass} flex items-center justify-center text-lg shadow`}
                       >
                         {DONKEY_CARD_THEMES[cardsTheme].icon}
                       </div>
                       <div className="min-w-0">
-                        <div className="flex items-center gap-1.5">
-                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-purple-300">
+                        <div className="flex items-center gap-1">
+                          <span className="text-[9px] font-extrabold uppercase tracking-wider text-purple-300 leading-none">
                             Cards Theme
                           </span>
                         </div>
-                        <div className="font-comic text-sm sm:text-base text-amber-300 tracking-wide truncate">
+                        <div className="font-comic text-xs sm:text-sm text-amber-300 tracking-wide truncate leading-tight">
                           {DONKEY_CARD_THEMES[cardsTheme].name}
                         </div>
                       </div>
@@ -3315,10 +3312,10 @@ export const DonkeyMasterGame: React.FC<DonkeyMasterGameProps> = ({
                         soundFx.playButton();
                         setShowCardThemeModal(true);
                       }}
-                      className="py-1.5 px-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-extrabold text-xs uppercase tracking-wide border border-pink-300 shadow cursor-pointer shrink-0 transition active:scale-95 flex items-center gap-1.5"
+                      className="py-1.5 px-2.5 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-extrabold text-[11px] uppercase tracking-wide border border-pink-300 shadow cursor-pointer shrink-0 transition active:scale-95 flex items-center gap-1"
                     >
                       <Palette className="w-3.5 h-3.5" />
-                      <span>Cards Theme</span>
+                      <span>Theme</span>
                     </button>
                   </div>
                 )}
