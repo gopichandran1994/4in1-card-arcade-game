@@ -83,10 +83,10 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Show top header bar on Title/Setup screens; during inGame, the Settings Gear is in HUD */}
       {!inGame && (
         <header
-          className={`w-full px-3 sm:px-6 py-2 flex items-center justify-between z-30 transition-colors ${
+          className={`w-full px-3 sm:px-5 py-1.5 flex items-center justify-between z-30 shrink-0 transition-colors ${
             isClassic
               ? 'bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-md'
-              : 'bg-slate-950/90 backdrop-blur-md border-b-4 border-amber-500/80 shadow-lg'
+              : 'bg-slate-950/90 backdrop-blur-md border-b-2 sm:border-b-3 border-amber-500/80 shadow-lg'
           }`}
         >
           {/* Left: Back Button + Brand Title */}

@@ -57,7 +57,7 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
   return (
     <div
       data-card-seat="seq-hand"
-      className="w-full max-w-[100vw] sm:max-w-[660px] lg:max-w-full mx-auto px-1.5 sm:px-2 pt-0.5 pb-1.5 flex flex-col items-center select-none overflow-hidden"
+      className="w-full max-w-[100vw] sm:max-w-[660px] md:max-w-full mx-auto px-1 sm:px-2 pt-0.5 pb-1 flex flex-col items-center select-none overflow-hidden"
     >
       {/* Turn Status & Progress Bar + In-Hand Chat & Emojis Button */}
       <div className="w-full flex flex-col items-center mb-1">
@@ -140,7 +140,7 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
       <div className="w-full flex items-end justify-between gap-1.5 sm:gap-3 pt-1 pb-0.5 px-0.5">
         {/* Left: Draw Deck (Traditional Red Bicycle Card Back in Classic vs 3D Glowing Deck in Comic) */}
         {isClassic ? (
-          <div className="relative shrink-0 w-12 h-19 sm:w-16 sm:h-24 lg:w-14 lg:h-22 xl:w-17 xl:h-25 rounded-md bg-[#faf6eb] p-1 border border-slate-400 shadow-md flex flex-col items-center justify-between">
+          <div className="relative shrink-0 w-12 h-19 sm:w-16 sm:h-24 md:w-12 md:h-19 lg:w-14 lg:h-22 xl:w-17 xl:h-25 rounded-md bg-[#faf6eb] p-1 border border-slate-400 shadow-md flex flex-col items-center justify-between">
             <div className="w-full h-full rounded-xs bg-red-800 border border-red-950 flex flex-col items-center justify-center p-1 bg-[radial-gradient(#ffffff33_1px,transparent_1px)] [background-size:6px_6px]">
               <span className="text-[7px] sm:text-[9px] font-serif font-bold text-white uppercase tracking-tighter">
                 DECK
@@ -151,7 +151,7 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
             </div>
           </div>
         ) : (
-          <div className="relative shrink-0 w-12 h-19 sm:w-16 sm:h-24 lg:w-14 lg:h-22 xl:w-17 xl:h-25 rounded-xl bg-gradient-to-b from-sky-400 via-blue-600 to-indigo-950 border-2 border-white border-b-[6px] border-r-[3px] border-b-slate-950 border-r-slate-950 shadow-[0_8px_16px_rgba(0,0,0,0.65)] flex flex-col items-center justify-center p-1 overflow-hidden">
+          <div className="relative shrink-0 w-12 h-19 sm:w-16 sm:h-24 md:w-12 md:h-19 lg:w-14 lg:h-22 xl:w-17 xl:h-25 rounded-xl bg-gradient-to-b from-sky-400 via-blue-600 to-indigo-950 border-2 border-white border-b-[6px] border-r-[3px] border-b-slate-950 border-r-slate-950 shadow-[0_8px_16px_rgba(0,0,0,0.65)] flex flex-col items-center justify-center p-1 overflow-hidden">
             <div className="absolute inset-0.5 rounded-lg border border-sky-300/40 pointer-events-none" />
             <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-amber-300 via-orange-400 to-red-600 border-2 border-slate-950 flex items-center justify-center shadow">
               <span className="bg-slate-950 text-amber-300 font-comic text-[7px] sm:text-[9px] px-1 py-[1px] rounded tracking-wider">
@@ -195,8 +195,8 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
                   className={`relative shrink ${isClassic ? '' : 'transition-all duration-150'} ${
                     idx > 0
                       ? isLargeHand
-                        ? '-ml-3 sm:-ml-2.5 lg:-ml-3.5 xl:-ml-2'
-                        : '-ml-2 sm:-ml-1.5 lg:-ml-2.5 xl:-ml-1.5'
+                        ? '-ml-3 sm:-ml-2.5 md:-ml-4 lg:-ml-3.5 xl:-ml-2'
+                        : '-ml-2 sm:-ml-1.5 md:-ml-3 lg:-ml-2.5 xl:-ml-1.5'
                       : ''
                   }`}
                 >
@@ -209,7 +209,7 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
                       disabled={!isMyTurn}
                       onClick={() => onSelectCard(card)}
                       className={`
-                        relative w-[48px] h-[74px] sm:w-[64px] sm:h-[96px] lg:w-[58px] lg:h-[88px] xl:w-[68px] xl:h-[102px]
+                        relative w-[48px] h-[74px] sm:w-[64px] sm:h-[96px] md:w-[48px] md:h-[74px] lg:w-[58px] lg:h-[88px] xl:w-[68px] xl:h-[102px]
                         rounded-md p-1 sm:p-1.5
                         flex flex-col justify-between select-none overflow-hidden
                         border shadow-md
@@ -304,7 +304,7 @@ export const PlayerHand: React.FC<PlayerHandProps> = ({
                         animationDelay: animDelay,
                       }}
                       className={`
-                        group relative w-[48px] h-[74px] sm:w-[64px] sm:h-[96px] lg:w-[58px] lg:h-[88px] xl:w-[68px] xl:h-[102px]
+                        group relative w-[48px] h-[74px] sm:w-[64px] sm:h-[96px] md:w-[48px] md:h-[74px] lg:w-[58px] lg:h-[88px] xl:w-[68px] xl:h-[102px]
                         rounded-xl sm:rounded-2xl p-1 sm:p-1.5
                         flex flex-col justify-between select-none overflow-hidden
                         border-2 border-slate-950 border-b-[7px] sm:border-b-[9px] border-r-[4px] sm:border-r-[5px]

@@ -1001,7 +1001,7 @@ export default function App() {
 
       {activeGame === 'FIVE_IN_A_ROW' && (
         <div
-          className={`min-h-screen w-full flex flex-col ${
+          className={`min-h-screen md:h-[100dvh] md:max-h-[100dvh] md:overflow-hidden w-full flex flex-col ${
             visualTheme === 'classic'
               ? 'bg-gradient-to-b from-slate-950 via-slate-900 to-emerald-950'
               : 'bg-slate-950 comic-dots'
@@ -1070,7 +1070,8 @@ export default function App() {
           )}
 
           {fiveScreen === 'LOBBY' && (
-            <OnlineLobby
+            <div className="flex-1 min-h-0 overflow-y-auto">
+              <OnlineLobby
               playerId={playerId}
               playerName={playerName}
               onPlayerNameChange={handlePlayerNameChange}
@@ -1133,33 +1134,13 @@ export default function App() {
                 setFiveScreen('TITLE');
               }}
             />
+            </div>
           )}
 
           {fiveScreen === 'GAME' && (
-            <main className="flex-1 flex flex-col items-center justify-between gap-2 px-2 sm:px-4 py-2 max-w-6xl w-full mx-auto">
-              <HUD
-                players={activePlayers}
-                activePlayerIndex={activeTurnIndex}
-                targetRows={activeTargetRows}
-                turnTimeRemaining={
-                  fiveOnlineRoom?.turnRemainingMs != null
-                    ? Math.ceil(fiveOnlineRoom.turnRemainingMs / 1000)
-                    : fiveTurnTimer
-                }
-                hasTimer={activeTurnLimit > 0}
-                latestMoveRecord={activeLatestMoveRecord}
-                deckCount={activeDeckCount}
-                isOnline={Boolean(fiveOnlineRoom)}
-                roomId={fiveOnlineRoom?.roomId}
-                myPlayerId={playerId}
-                chat={activeChat}
-                onSendChat={handleFiveSendChat}
-                onOpenSettings={() => setFiveSettingsOpen(true)}
-                onOpenPause={() => setFivePauseOpen(true)}
-                visualTheme={visualTheme}
-              />
-
-              <div className="w-full flex-1 flex items-center justify-center">
+            <main className="flex-1 min-h-0 w-full max-w-[1440px] mx-auto flex flex-col md:flex-row items-center md:items-stretch justify-between md:justify-center gap-2 md:gap-3 lg:gap-5 px-2 sm:px-3 md:px-4 py-1.5 md:py-2 md:overflow-hidden">
+              {/* Left / Center: Full-height 10x10 Board */}
+              <div className="w-full md:flex-1 md:min-w-0 md:min-h-0 flex items-center justify-center order-2 md:order-1">
                 <GameBoard
                   board={activeBoard}
                   onCellClick={handleFiveCellClick}
@@ -1171,30 +1152,85 @@ export default function App() {
                 />
               </div>
 
-              <PlayerHand
-                hand={myFivePlayer?.hand || []}
-                board={activeBoard}
-                selectedCard={fiveSelectedCard}
-                isMyTurn={isMyFiveTurn}
-                playerName={myFivePlayer?.name || playerName}
-                deckCount={activeDeckCount}
-                turnTimeRemaining={
-                  fiveOnlineRoom?.turnRemainingMs != null
-                    ? Math.ceil(fiveOnlineRoom.turnRemainingMs / 1000)
-                    : fiveTurnTimer
-                }
-                hasTimer={activeTurnLimit > 0}
-                visualTheme={visualTheme}
-                chat={activeChat}
-                onSendChat={handleFiveSendChat}
-                myPlayerId={playerId}
-                onSelectCard={card => {
-                  if (!isMyFiveTurn) return;
-                  soundFx.playCardSelect();
-                  setFiveSelectedCard(prev => (prev?.id === card.id ? null : card));
-                }}
-                onDiscardDeadCard={handleFiveDiscardDead}
-              />
+              {/* Right Sidebar on Windows/Portal Desktop (HUD on top, Player Hand on bottom) */}
+              <div className="w-full md:w-[325px] lg:w-[380px] xl:w-[430px] shrink-0 flex flex-col justify-between gap-2 md:min-h-0 order-1 md:order-2">
+                <HUD
+                  players={activePlayers}
+                  activePlayerIndex={activeTurnIndex}
+                  targetRows={activeTargetRows}
+                  turnTimeRemaining={
+                    fiveOnlineRoom?.turnRemainingMs != null
+                      ? Math.ceil(fiveOnlineRoom.turnRemainingMs / 1000)
+                      : fiveTurnTimer
+                  }
+                  hasTimer={activeTurnLimit > 0}
+                  latestMoveRecord={activeLatestMoveRecord}
+                  deckCount={activeDeckCount}
+                  isOnline={Boolean(fiveOnlineRoom)}
+                  roomId={fiveOnlineRoom?.roomId}
+                  myPlayerId={playerId}
+                  chat={activeChat}
+                  onSendChat={handleFiveSendChat}
+                  onOpenSettings={() => setFiveSettingsOpen(true)}
+                  onOpenPause={() => setFivePauseOpen(true)}
+                  visualTheme={visualTheme}
+                />
+
+                <div className="hidden md:block w-full">
+                  <PlayerHand
+                    hand={myFivePlayer?.hand || []}
+                    board={activeBoard}
+                    selectedCard={fiveSelectedCard}
+                    isMyTurn={isMyFiveTurn}
+                    playerName={myFivePlayer?.name || playerName}
+                    deckCount={activeDeckCount}
+                    turnTimeRemaining={
+                      fiveOnlineRoom?.turnRemainingMs != null
+                        ? Math.ceil(fiveOnlineRoom.turnRemainingMs / 1000)
+                        : fiveTurnTimer
+                    }
+                    hasTimer={activeTurnLimit > 0}
+                    visualTheme={visualTheme}
+                    chat={activeChat}
+                    onSendChat={handleFiveSendChat}
+                    myPlayerId={playerId}
+                    onSelectCard={card => {
+                      if (!isMyFiveTurn) return;
+                      soundFx.playCardSelect();
+                      setFiveSelectedCard(prev => (prev?.id === card.id ? null : card));
+                    }}
+                    onDiscardDeadCard={handleFiveDiscardDead}
+                  />
+                </div>
+              </div>
+
+              {/* Mobile-only bottom PlayerHand below the board */}
+              <div className="w-full md:hidden order-3">
+                <PlayerHand
+                  hand={myFivePlayer?.hand || []}
+                  board={activeBoard}
+                  selectedCard={fiveSelectedCard}
+                  isMyTurn={isMyFiveTurn}
+                  playerName={myFivePlayer?.name || playerName}
+                  deckCount={activeDeckCount}
+                  turnTimeRemaining={
+                    fiveOnlineRoom?.turnRemainingMs != null
+                      ? Math.ceil(fiveOnlineRoom.turnRemainingMs / 1000)
+                      : fiveTurnTimer
+                  }
+                  hasTimer={activeTurnLimit > 0}
+                  visualTheme={visualTheme}
+                  chat={activeChat}
+                  onSendChat={handleFiveSendChat}
+                  myPlayerId={playerId}
+                  onSelectCard={card => {
+                    if (!isMyFiveTurn) return;
+                    soundFx.playCardSelect();
+                    setFiveSelectedCard(prev => (prev?.id === card.id ? null : card));
+                  }}
+                  onDiscardDeadCard={handleFiveDiscardDead}
+                />
+              </div>
             </main>
           )}
 

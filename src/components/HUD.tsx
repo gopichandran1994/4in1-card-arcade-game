@@ -81,9 +81,9 @@ export const HUD: React.FC<HUDProps> = ({
     : players[0];
 
   return (
-    <div className="w-full min-w-0 max-w-[100vw] sm:max-w-[660px] lg:max-w-full mx-auto px-1 sm:px-2 pt-0.5 pb-0 flex flex-col gap-1 lg:gap-1.5 relative select-none">
-      {/* Top Row: Score / Room Code + Pause & Settings Buttons + Move Prompt (wraps to clean row 2 on lg+ desktop panel) */}
-      <div className="w-full min-w-0 flex flex-nowrap lg:flex-wrap items-center justify-between gap-1.5 px-0.5">
+    <div className="w-full min-w-0 max-w-[100vw] sm:max-w-[660px] md:max-w-full mx-auto px-1 sm:px-2 pt-0.5 pb-0 flex flex-col gap-1 md:gap-1.5 relative select-none">
+      {/* Top Row: Score / Room Code + Pause & Settings Buttons + Move Prompt (wraps to clean row 2 on md+ desktop panel) */}
+      <div className="w-full min-w-0 flex flex-nowrap md:flex-wrap items-center justify-between gap-1.5 px-0.5">
         {/* Left: Online Room Code OR Team / Solo Score Pill */}
         <div className="order-1 flex items-center gap-1.5 shrink-0">
           {isOnline && roomId ? (
@@ -131,9 +131,9 @@ export const HUD: React.FC<HUDProps> = ({
           )}
         </div>
 
-        {/* Center Status Bar (Inline with min-w-0 truncation on mobile/tablet; full-width row 2 on lg+ desktop sidebar) */}
+        {/* Center Status Bar (Inline with min-w-0 truncation on mobile; full-width row 2 on md+ desktop sidebar) */}
         <div
-          className={`order-2 lg:order-3 flex-1 lg:flex-none lg:basis-full min-w-0 max-w-full px-2 py-0.5 lg:py-1 text-center transition-all ${
+          className={`order-2 md:order-3 flex-1 md:flex-none md:basis-full min-w-0 max-w-full px-2 py-0.5 md:py-1 text-center transition-all ${
             latestMoveRecord?.action === 'remove'
               ? 'bg-gradient-to-r from-red-700 via-rose-600 to-red-800 border-2 border-yellow-300 rounded-xl text-white shadow-[0_0_14px_rgba(220,38,38,0.8)] animate-pulse'
               : isClassic
@@ -162,7 +162,7 @@ export const HUD: React.FC<HUDProps> = ({
         </div>
 
         {/* Right: Pause & Settings Buttons (Always visible on top-right in both mobile and laptop/desktop views) */}
-        <div className="order-3 lg:order-2 flex items-center gap-1.5 shrink-0">
+        <div className="order-3 md:order-2 flex items-center gap-1.5 shrink-0">
           {onOpenPause && (
             <button
               type="button"

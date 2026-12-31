@@ -75,7 +75,7 @@ export const GameBoard: React.FC<GameBoardProps> = ({
   };
 
   return (
-    <div className="w-full max-w-[100vw] sm:max-w-[660px] lg:max-w-[min(760px,calc((100dvh-28px)*0.86))] mx-auto px-0.5 sm:px-1.5 flex items-center justify-center">
+    <div className="w-full max-w-[min(100vw,calc((100dvh-260px)*0.8))] sm:max-w-[min(620px,calc((100dvh-260px)*0.8))] md:max-w-[min(760px,calc((100dvh-32px)*0.82))] mx-auto px-0.5 sm:px-1.5 flex items-center justify-center">
       {/* Board Frame: Edge-to-Edge Enlarged 5-in-a-Row Board */}
       <div
         className={`w-full p-1 sm:p-2 relative ${
@@ -106,7 +106,7 @@ export const GameBoard: React.FC<GameBoardProps> = ({
                   disabled={!isValid}
                   onClick={() => onCellClick(rIdx, cIdx)}
                   className={`
-                    relative aspect-[10/13.4] sm:aspect-[10/12.6] lg:aspect-[10/11.4] p-[1px] sm:p-0.5
+                    relative aspect-[10/13.4] sm:aspect-[10/12.4] md:aspect-[10/11.4] p-[1px] sm:p-0.5
                     flex flex-col items-center justify-between select-none overflow-hidden
                     ${
                       isClassic
